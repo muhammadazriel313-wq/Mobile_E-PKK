@@ -31,6 +31,7 @@ class PickRoleScreen extends StatelessWidget {
     final full_name = args['full_name'] ?? '';
     final phone_number = args['phone_number'] ?? '';
     final password = args['password'] ?? '';
+    final foto_file = args['foto_file'];
 
     final screenHeight = MediaQuery.of(context).size.height;
 
@@ -55,7 +56,11 @@ class PickRoleScreen extends StatelessWidget {
                     Get.toNamed(
                       Routes.REGISTER,
 
-                      arguments: {'roleID': role_id, 'roleName': role_name},
+                      arguments: {
+                        'roleID': role_id,
+                        'roleName': role_name,
+                        'foto_file': foto_file,
+                      },
                     );
                   },
                 ),
@@ -211,6 +216,8 @@ class PickRoleScreen extends StatelessWidget {
                                   pickRoleController.selectedRoleBidangID.value,
 
                               'kode_otp': authController.generatedOtp,
+
+                              'foto_file': foto_file,
                             },
                           );
                         } catch (e) {
