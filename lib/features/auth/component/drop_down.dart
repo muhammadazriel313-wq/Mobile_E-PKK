@@ -14,6 +14,7 @@ class DropdownComponent extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final String? selectedValue;
   final double? maxHeight;
+  final String Function(String)? labelBuilder; // ROMAWI
 
   DropdownComponent({
     Key? key,
@@ -26,6 +27,7 @@ class DropdownComponent extends StatelessWidget {
     required this.onChanged,
     this.selectedValue,
     this.maxHeight,
+    this.labelBuilder, // ROMAWI
   }) : super(key: key);
 
   final TextEditingController dropdownSearch = TextEditingController();
@@ -81,7 +83,7 @@ class DropdownComponent extends StatelessWidget {
           return DropdownMenuItem<String>(
             value: item,
             child: Text(
-              item,
+              labelBuilder?.call(item) ?? item, // ROMAWI
               style: TextStyle(fontSize: 14.sp, color: Colors.grey.shade700),
             ),
           );
@@ -125,10 +127,13 @@ class DropdownComponent extends StatelessWidget {
             ),
           ),
 
+          // ROMAWI: pencarian cocok ke teks asli maupun teks Romawi
           searchMatchFn: (item, searchValue) {
-            return item.value!.toLowerCase().contains(
-              searchValue.toLowerCase(),
-            );
+            final query = searchValue.toLowerCase();
+            final raw = item.value!;
+            final label = labelBuilder?.call(raw) ?? raw;
+            return raw.toLowerCase().contains(query) ||
+                label.toLowerCase().contains(query);
           },
         ),
 

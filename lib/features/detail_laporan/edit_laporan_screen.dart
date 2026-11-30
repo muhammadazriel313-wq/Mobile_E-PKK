@@ -441,8 +441,14 @@ class _EditLaporanScreenState extends State<EditLaporanScreen> {
         ),
       ),
 
+      // ROMAWI: nilai tetap string asli, teks yang tampil berupa Romawi
       items: kJabatanOptions
-          .map((j) => DropdownMenuItem<String>(value: j, child: Text(j)))
+          .map(
+            (j) => DropdownMenuItem<String>(
+              value: j,
+              child: Text(jabatanLabel(j)),
+            ),
+          )
           .toList(),
 
       onChanged: (value) => _formData['jabatan'] = value,

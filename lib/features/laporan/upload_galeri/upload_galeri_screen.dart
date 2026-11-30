@@ -881,6 +881,7 @@ class _UploadGaleriPageState extends State<UploadGaleriPage> {
                           errorKosong: 'Pilih jabatan',
                           svgIconPath: 'assets/icons/ic_user_tag.svg',
                           listItem: kJabatanOptions,
+                          labelBuilder: jabatanLabel, // ROMAWI
                           onChanged: (value) {
                             setState(() {
                               _selectedJabatan = value;
