@@ -177,24 +177,6 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
                               kode_otp: authController.generatedOtp,
                             );
-
-                            /// SUCCESS
-                            if (authController.authResponses.value?.data !=
-                                null) {
-                              Get.snackbar(
-                                'Berhasil',
-
-                                'Akun berhasil dibuat! Selamat datang, ${authController.authResponses.value!.data!.fullName}',
-
-                                snackPosition: SnackPosition.TOP,
-
-                                backgroundColor: Colors.green,
-
-                                colorText: Colors.white,
-                              );
-
-                              Get.offAllNamed(Routes.MAIN);
-                            }
                           },
                   ),
                 ),

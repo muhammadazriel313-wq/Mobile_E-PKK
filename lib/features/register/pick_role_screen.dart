@@ -163,71 +163,143 @@ class PickRoleScreen extends StatelessWidget {
 
                 /// BUTTON
                 ZoomTapAnimation(
-                  child: ButtonFill(
-                    text: 'Lanjut',
-                    textColor: Colors.white,
+                  child: Obx(
+                    () => ButtonFill(
+                      text: authController.isCheckingRegion.value
+                          ? 'Memeriksa Wilayah...'
+                          : 'Lanjut',
+                      textColor: Colors.white,
+                      isLoading: authController.isCheckingRegion.value,
 
-                    onPressed: () async {
-                      if (_formKey.currentState!.validate()) {
-                        try {
-                          authController
-                              // Bypass OTP: generate kode dulu
-                              .generateRandomNumber();
-                          // Coba kirim OTP, tapi tidak blokir flow jika gagal (mode bypass)
-                          try {
-                            await authController.sendOtpViaWhatsApp(
-                              phone_number,
-                              authController.generatedOtp,
-                            );
-                          } catch (_) {
-                            // Abaikan error pengiriman OTP (mode bypass aktif)
-                            // Kode OTP bypass = 1234, masukkan di halaman verifikasi
-                          }
+                      onPressed: authController.isCheckingRegion.value
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                final subdistrict =
+                                    pickRoleController.kecamatanSelected.value;
+                                final village =
+                                    pickRoleController.selectedDesa.value;
 
-                          Get.toNamed(
-                            Routes.VERIFICATION,
+                                // Cek batasan 1 akun per wilayah sebelum lanjut ke OTP
+                                final regionError = await authController
+                                    .checkRegionAvailability(
+                                      roleId: role_id,
+                                      subdistrict: subdistrict,
+                                      village: village,
+                                      phoneNumber: phone_number,
+                                    );
 
-                            arguments: {
-                              'role_id': role_id,
+                                if (regionError != null) {
+                                  Get.dialog(
+                                    AlertDialog(
+                                      backgroundColor: Colors.white,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      title: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.warning_amber_rounded,
+                                            color: Colors.red.shade600,
+                                          ),
+                                          SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              'Wilayah Sudah Terdaftar',
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.black87,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      content: Text(
+                                        regionError,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.black87,
+                                          height: 1.4,
+                                        ),
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () => Get.back(),
+                                          child: Text(
+                                            'Mengerti',
+                                            style: TextStyle(
+                                              color: Color(0xFF3F8FC1),
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                  return;
+                                }
 
-                              'role_name': role_name,
+                                try {
+                                  authController
+                                      // Bypass OTP: generate kode dulu
+                                      .generateRandomNumber();
+                                  // Coba kirim OTP, tapi tidak blokir flow jika gagal (mode bypass)
+                                  try {
+                                    await authController.sendOtpViaWhatsApp(
+                                      phone_number,
+                                      authController.generatedOtp,
+                                    );
+                                  } catch (_) {
+                                    // Abaikan error pengiriman OTP (mode bypass aktif)
+                                    // Kode OTP bypass = 1234, masukkan di halaman verifikasi
+                                  }
 
-                              'full_name': full_name,
+                                  Get.toNamed(
+                                    Routes.VERIFICATION,
 
-                              'phone_number': phone_number,
+                                    arguments: {
+                                      'role_id': role_id,
 
-                              'password': password,
+                                      'role_name': role_name,
 
-                              'id_subdistrict':
-                                  pickRoleController.kecamatanSelected.value,
+                                      'full_name': full_name,
 
-                              'id_village':
-                                  pickRoleController.selectedDesa.value,
+                                      'phone_number': phone_number,
 
-                              'organization_name':
-                                  pickRoleController.selectedRoleBidang.value,
+                                      'password': password,
 
-                              'id_organization':
-                                  pickRoleController.selectedRoleBidangID.value,
+                                      'id_subdistrict': subdistrict,
 
-                              'kode_otp': authController.generatedOtp,
+                                      'id_village': village,
+
+                                      'organization_name': pickRoleController
+                                          .selectedRoleBidang
+                                          .value,
+
+                                      'id_organization': pickRoleController
+                                          .selectedRoleBidangID
+                                          .value,
+
+                                      'kode_otp': authController.generatedOtp,
+                                    },
+                                  );
+                                } catch (e) {
+                                  Get.snackbar(
+                                    'Error',
+
+                                    'Kode OTP bypass = 1234',
+
+                                    snackPosition: SnackPosition.TOP,
+
+                                    backgroundColor: Colors.red.shade50,
+
+                                    colorText: Colors.red.shade800,
+                                  );
+                                }
+                              }
                             },
-                          );
-                        } catch (e) {
-                          Get.snackbar(
-                            'Error',
-
-                            'Kode OTP bypass = 1234',
-
-                            snackPosition: SnackPosition.TOP,
-
-                            backgroundColor: Colors.red.shade50,
-
-                            colorText: Colors.red.shade800,
-                          );
-                        }
-                      }
-                    },
+                    ),
                   ),
                 ),
 

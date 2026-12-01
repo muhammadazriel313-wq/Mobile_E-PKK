@@ -17,6 +17,7 @@ class AuthController extends GetxController {
   /// ================= STATE =================
   var isAuthLogin = false.obs;
   var isAuthRegister = false.obs;
+  var isCheckingRegion = false.obs;
   var isForgotPasswordLoading = false.obs;
 
   var errorMessage = ''.obs;
@@ -173,8 +174,45 @@ class AuthController extends GetxController {
     }
   }
 
+  /// ================= CEK BATASAN WILAYAH =================
+  /// Mengembalikan null jika wilayah tersedia, atau pesan error jika sudah terdaftar / gagal.
+  Future<String?> checkRegionAvailability({
+    required String roleId,
+    required String subdistrict,
+    required String village,
+    String? phoneNumber,
+  }) async {
+    isCheckingRegion.value = true;
+    errorMessage.value = '';
+
+    try {
+      final response = await apiHelper.post(
+        '/auth/check-region',
+        data: {
+          'id_role': roleId,
+          'id_subdistrict': subdistrict,
+          'id_village': village,
+          if (phoneNumber != null && phoneNumber.isNotEmpty)
+            'phone_number': phoneNumber,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      }
+
+      return (response.data is Map ? response.data['message'] : null)
+              ?.toString() ??
+          'Wilayah sudah memiliki akun terdaftar.';
+    } catch (e) {
+      return ApiHelper.pesanGalat(e);
+    } finally {
+      isCheckingRegion.value = false;
+    }
+  }
+
   /// ================= REGISTER =================
-  Future<void> authRegisterController({
+  Future<bool> authRegisterController({
     required String full_name,
     required String phone_number,
     required String id_subdistrict,
@@ -185,7 +223,7 @@ class AuthController extends GetxController {
     required String password,
   }) async {
     isAuthRegister.value = true;
-
+    authResponses.value = null;
     errorMessage.value = '';
 
     try {
@@ -218,13 +256,14 @@ class AuthController extends GetxController {
 
         Get.snackbar(
           'Berhasil',
-          'Registrasi berhasil! Selamat datang',
+          'Akun berhasil dibuat! Selamat datang, ${result.data!.fullName}',
           snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.green,
           colorText: Colors.white,
         );
 
-        Get.offAll(MainScreen());
+        Get.offAllNamed(Routes.MAIN);
+        return true;
       } else {
         errorMessage.value = result.message;
 
@@ -235,7 +274,23 @@ class AuthController extends GetxController {
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
+        return false;
       }
+    } catch (e) {
+      final errorDesc = ApiHelper.pesanGalat(e);
+      errorMessage.value = errorDesc;
+
+      Get.snackbar(
+        'Pendaftaran Ditolak',
+        errorDesc,
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        margin: const EdgeInsets.all(12),
+        borderRadius: 12,
+        duration: const Duration(seconds: 4),
+      );
+      return false;
     } finally {
       isAuthRegister.value = false;
     }
