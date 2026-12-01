@@ -26,6 +26,12 @@ class AdminContactHelper {
   }
 
   static Future<String> _fetchAdminWhatsAppNumber() async {
+    // Nomor admin resmi E-PKK Kabupaten Nganjuk.
+    final fallback = BantuanScreen.adminWhatsAppNumber.trim();
+    if (fallback.isNotEmpty && fallback != '[belum diisi]') {
+      return _normalizeWhatsAppNumber(fallback);
+    }
+
     try {
       final response = await ApiHelper()
           .get('/auth/admin-contact')
@@ -39,14 +45,10 @@ class AdminContactHelper {
         }
       }
     } catch (_) {
-      // Gunakan fallback statis jika server tidak dapat dijangkau
+      // Nomor statis kosong dan server tidak dapat dijangkau
     }
 
-    final fallback = BantuanScreen.adminWhatsAppNumber.trim();
-    if (fallback.isEmpty || fallback == '[belum diisi]') {
-      return '';
-    }
-    return _normalizeWhatsAppNumber(fallback);
+    return '';
   }
 
   static Future<void> _launchWhatsAppWithMessage(
