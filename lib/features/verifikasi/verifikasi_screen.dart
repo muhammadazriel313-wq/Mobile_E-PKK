@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class VerificationScreen extends StatefulWidget {
   const VerificationScreen({super.key});
@@ -39,6 +40,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
     final id_village = Get.arguments['id_village'] ?? '';
 
     final id_organization = Get.arguments['id_organization']?.toString() ?? '';
+
+    final foto_file = Get.arguments['foto_file'];
 
     final screenHeight = MediaQuery.of(context).size.height;
 
@@ -176,6 +179,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                               password: password,
 
                               kode_otp: authController.generatedOtp,
+
+                              foto: foto_file is XFile ? foto_file : null,
                             );
                           },
                   ),

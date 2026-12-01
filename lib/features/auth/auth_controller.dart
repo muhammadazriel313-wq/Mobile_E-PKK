@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:epkk_nganjuk/features/akun/profile_controller.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:epkk_nganjuk/features/home/nav_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide MultipartFile, Response;
 
 import 'package:epkk_nganjuk/core/api_helper.dart';
 import 'package:epkk_nganjuk/features/auth/auth_model.dart';
@@ -221,25 +222,40 @@ class AuthController extends GetxController {
     required String id_organization,
     required String kode_otp,
     required String password,
+    XFile? foto,
   }) async {
     isAuthRegister.value = true;
     authResponses.value = null;
     errorMessage.value = '';
 
     try {
-      final response = await apiHelper.post(
-        '/auth/register',
-        data: {
-          'full_name': full_name,
-          'phone_number': phone_number,
-          'id_subdistrict': id_subdistrict,
-          'id_village': id_village,
-          'id_role': role_id,
-          'id_organization': id_organization,
-          'password': password,
-          'kode_otp': kode_otp,
-        },
-      );
+      final data = <String, dynamic>{
+        'full_name': full_name,
+        'phone_number': phone_number,
+        'id_subdistrict': id_subdistrict,
+        'id_village': id_village,
+        'id_role': role_id,
+        'id_organization': id_organization,
+        'password': password,
+        'kode_otp': kode_otp,
+      };
+
+      final Response response;
+      if (foto != null) {
+        final bytes = await foto.readAsBytes();
+        response = await apiHelper.postMultipart(
+          '/auth/register',
+          data: {
+            ...data,
+            'foto': MultipartFile.fromBytes(
+              bytes,
+              filename: foto.name.isEmpty ? 'foto_profil.jpg' : foto.name,
+            ),
+          },
+        );
+      } else {
+        response = await apiHelper.post('/auth/register', data: data);
+      }
 
       final result = RegisterResponse.fromJson(response.data);
 

@@ -149,7 +149,6 @@ class ProfilController extends GetxController {
           foto: profilData.value.foto,
         );
 
-        Get.snackbar('Berhasil', 'Profil diperbarui');
         return true;
       } else {
         errorMessage.value = response.data['message'];

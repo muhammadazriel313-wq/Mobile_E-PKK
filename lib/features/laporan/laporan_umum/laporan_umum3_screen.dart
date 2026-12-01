@@ -111,6 +111,7 @@ class _LaporanUmum3ScreenState extends State<LaporanUmum3Screen> {
     data['honorer_perempuan'] = perempuan1Controller.text.trim();
     data['bantuan_laki'] = lakilaki2Controller.text.trim();
     data['bantuan_perempuan'] = perempuan2Controller.text.trim();
+    data['keterangan'] = keteranganController.text.trim();
     data['langkah'] = 3;
     return data;
   }
@@ -121,6 +122,7 @@ class _LaporanUmum3ScreenState extends State<LaporanUmum3Screen> {
     perempuan1Controller.text = data['honorer_perempuan']?.toString() ?? '';
     lakilaki2Controller.text = data['bantuan_laki']?.toString() ?? '';
     perempuan2Controller.text = data['bantuan_perempuan']?.toString() ?? '';
+    keteranganController.text = data['keterangan']?.toString() ?? '';
 
     if (id_user.isEmpty) id_user = draft.idAkun;
     if (id_role.isEmpty) id_role = data['id_role']?.toString() ?? '';
