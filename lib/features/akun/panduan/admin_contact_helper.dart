@@ -4,11 +4,101 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:epkk_nganjuk/core/api_helper.dart';
 import 'package:epkk_nganjuk/features/akun/bantuan_screen.dart';
 import 'package:epkk_nganjuk/features/akun/profile_controller.dart';
 import 'package:epkk_nganjuk/services/preferences/preferences_service.dart';
 
 class AdminContactHelper {
+  static String _normalizeWhatsAppNumber(String rawNumber) {
+    final digits = rawNumber.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.isEmpty) return '';
+    if (digits.startsWith('0')) {
+      return '62${digits.substring(1)}';
+    }
+    if (digits.startsWith('8')) {
+      return '62$digits';
+    }
+    if (!digits.startsWith('62')) {
+      return '62$digits';
+    }
+    return digits;
+  }
+
+  static Future<String> _fetchAdminWhatsAppNumber() async {
+    try {
+      final response = await ApiHelper()
+          .get('/auth/admin-contact')
+          .timeout(const Duration(seconds: 3));
+      final data = response.data;
+      if (data is Map && data['data'] is Map) {
+        final phone = (data['data']['phone_number'] ?? '').toString().trim();
+        final normalized = _normalizeWhatsAppNumber(phone);
+        if (normalized.length >= 10) {
+          return normalized;
+        }
+      }
+    } catch (_) {
+      // Gunakan fallback statis jika server tidak dapat dijangkau
+    }
+
+    final fallback = BantuanScreen.adminWhatsAppNumber.trim();
+    if (fallback.isEmpty || fallback == '[belum diisi]') {
+      return '';
+    }
+    return _normalizeWhatsAppNumber(fallback);
+  }
+
+  static Future<void> _launchWhatsAppWithMessage(
+    String cleanNumber,
+    String pesan,
+  ) async {
+    if (cleanNumber.isEmpty) {
+      _tampilkanDialogNomorBelumTersedia();
+      return;
+    }
+
+    final uri = Uri.parse(
+      'https://wa.me/$cleanNumber?text=${Uri.encodeComponent(pesan)}',
+    );
+
+    try {
+      final berhasil = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!berhasil) {
+        _tampilkanGagalBukaWhatsApp(cleanNumber);
+      }
+    } catch (_) {
+      _tampilkanGagalBukaWhatsApp(cleanNumber);
+    }
+  }
+
+  static Future<void> lupaSandiWhatsApp(
+    BuildContext context, {
+    String? phoneNumber,
+    String? roleName,
+  }) async {
+    final cleanNumber = await _fetchAdminWhatsAppNumber();
+
+    final cleanPhone = (phoneNumber ?? '').trim();
+    final cleanRole = (roleName ?? '').trim();
+
+    String pesan = 'Halo Admin E-PKK Kabupaten Nganjuk, saya';
+    if (cleanRole.isNotEmpty && cleanRole != 'Tidak diketahui') {
+      pesan += ' kader $cleanRole';
+    }
+    if (cleanPhone.isNotEmpty) {
+      pesan += ' (Nomor WA: $cleanPhone)';
+    }
+    pesan +=
+        ' lupa kata sandi akun saya. Mohon bantuan untuk reset kata sandi.';
+
+    await _launchWhatsAppWithMessage(cleanNumber, pesan);
+  }
+
   static Future<void> hubungiAdminWhatsApp(BuildContext context) async {
     String userName = '';
     String userPhone = '';
@@ -30,14 +120,12 @@ class AdminContactHelper {
       }
     } catch (_) {}
 
-    final rawNumber = BantuanScreen.adminWhatsAppNumber.trim();
+    final cleanNumber = await _fetchAdminWhatsAppNumber();
 
-    if (rawNumber.isEmpty || rawNumber == '[belum diisi]') {
+    if (cleanNumber.isEmpty) {
       _tampilkanDialogNomorBelumTersedia();
       return;
     }
-
-    final cleanNumber = rawNumber.replaceAll(RegExp(r'[^0-9]'), '');
 
     String pesan;
     if (userName.isNotEmpty && userRole.isNotEmpty) {
@@ -50,22 +138,7 @@ class AdminContactHelper {
       pesan = 'Halo Admin, saya butuh bantuan menggunakan aplikasi E-PKK.';
     }
 
-    final uri = Uri.parse(
-      'https://wa.me/$cleanNumber?text=${Uri.encodeComponent(pesan)}',
-    );
-
-    try {
-      final berhasil = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
-
-      if (!berhasil) {
-        _tampilkanGagalBukaWhatsApp(cleanNumber);
-      }
-    } catch (_) {
-      _tampilkanGagalBukaWhatsApp(cleanNumber);
-    }
+    await _launchWhatsAppWithMessage(cleanNumber, pesan);
   }
 
   static void _tampilkanDialogNomorBelumTersedia() {

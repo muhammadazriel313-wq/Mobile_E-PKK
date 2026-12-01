@@ -1,6 +1,6 @@
 import 'package:epkk_nganjuk/common/colors.dart';
 import 'package:epkk_nganjuk/common/typography.dart';
-import 'package:epkk_nganjuk/features/auth/auth_controller.dart';
+import 'package:epkk_nganjuk/features/akun/panduan/admin_contact_helper.dart';
 import 'package:epkk_nganjuk/features/auth/button/button_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,8 +22,6 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
 
   final _nomorController = TextEditingController();
-
-  final authController = Get.put(AuthController());
 
   late String roleId;
   late String roleName;
@@ -111,10 +109,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
                           /// HEADER
                           HeaderText(
-                            firstText: 'Atur Ulang Kata Sandi',
+                            firstText: 'Lupa Kata Sandi',
 
                             bodyText:
-                                'Mohon masukkan nomor whatsapp anda yang sudah didaftarkan diaplikasi ini.',
+                                'Silakan hubungi Admin melalui WhatsApp untuk bantuan pengaturan ulang kata sandi akun Anda.',
                           ),
 
                           SizedBox(height: 28.h),
@@ -134,7 +132,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
                           /// LABEL
                           TypographyStyles.bodyCaptionMedium(
-                            'Nomor WhatsApp',
+                            'Nomor WhatsApp (Opsional)',
 
                             color: TextColors.grey700,
                           ),
@@ -150,87 +148,23 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             svgIconPath: 'assets/icons/ic_call.svg',
 
                             keyboardType: TextInputType.number,
-
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Masukkan nomor whatsapp anda';
-                              }
-
-                              if (value.length < 10) {
-                                return 'Nomor tidak valid';
-                              }
-
-                              return null;
-                            },
                           ),
 
                           SizedBox(height: 32.h),
 
                           /// BUTTON
-                          Obx(
-                            () => ButtonFill(
-                              text: authController.isForgotPasswordLoading.value
-                                  ? 'Mengirim...'
-                                  : 'Lanjut',
+                          ButtonFill(
+                            text: 'Hubungi Admin via WhatsApp',
 
-                              textColor: Colors.white,
+                            textColor: Colors.white,
 
-                              onPressed:
-                                  authController.isForgotPasswordLoading.value
-                                  ? null
-                                  : () async {
-                                      if (_formKey.currentState!.validate()) {
-                                        final phoneNumber =
-                                            _nomorController.text;
-
-                                        try {
-                                          authController
-                                                  .isForgotPasswordLoading
-                                                  .value =
-                                              true;
-
-                                          authController.generateRandomNumber();
-
-                                          final kodeOtp =
-                                              authController.generatedOtp;
-
-                                          await authController
-                                              .sendOtpViaWhatsApp(
-                                                phoneNumber,
-                                                kodeOtp,
-                                              );
-
-                                          Get.toNamed(
-                                            Routes.VERIFICATION_FORGOT_PASSWORD,
-
-                                            arguments: {
-                                              'phone_number': phoneNumber,
-
-                                              'kode_otp': kodeOtp,
-
-                                              'roleID': roleId,
-
-                                              'roleName': roleName,
-                                            },
-                                          );
-                                        } catch (e) {
-                                          Get.snackbar(
-                                            'Error',
-                                            'Gagal mengirim OTP',
-
-                                            backgroundColor: Colors.red,
-
-                                            colorText: Colors.white,
-                                          );
-                                        } finally {
-                                          authController
-                                                  .isForgotPasswordLoading
-                                                  .value =
-                                              false;
-                                        }
-                                      }
-                                    },
-                            ),
+                            onPressed: () async {
+                              await AdminContactHelper.lupaSandiWhatsApp(
+                                context,
+                                phoneNumber: _nomorController.text.trim(),
+                                roleName: roleName,
+                              );
+                            },
                           ),
 
                           SizedBox(height: 20.h),

@@ -21,7 +21,7 @@ class BantuanScreen extends StatefulWidget {
   /// ================= KONSTANTA DATA =================
   /// Catatan: Bila data asli telah tersedia, ganti nilai konstanta di bawah ini.
   /// Format nomor WhatsApp: 62812xxxx (tanpa tanda + dan tanpa angka 0 di depan).
-  static const String adminWhatsAppNumber = '[belum diisi]';
+  static const String adminWhatsAppNumber = '6285732425272';
   static const String serviceHours = '[belum diisi]';
   static const String developerName = '[belum diisi]';
 
