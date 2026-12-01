@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:epkk_nganjuk/common/colors.dart';
 import 'package:epkk_nganjuk/common/typography.dart';
+import 'package:epkk_nganjuk/core/ambil_foto.dart';
 import 'package:epkk_nganjuk/features/auth/auth_controller.dart';
 import 'package:epkk_nganjuk/features/auth/button/button_file.dart';
 import 'package:epkk_nganjuk/features/auth/component/footer_text.dart';
@@ -11,6 +14,7 @@ import 'package:epkk_nganjuk/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:zoom_tap_animation/zoom_tap_animation.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -33,6 +37,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   late String roleId;
   late String roleName;
 
+  XFile? _fotoProfil;
+  Uint8List? _fotoBytes;
+  String? _fotoError;
+
   @override
   void initState() {
     super.initState();
@@ -41,6 +49,94 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     roleId = args['roleID'] ?? '';
     roleName = args['roleName'] ?? '';
+
+    final fotoSebelumnya = args['foto_file'];
+    if (fotoSebelumnya is XFile) {
+      _fotoProfil = fotoSebelumnya;
+      fotoSebelumnya.readAsBytes().then((bytes) {
+        if (mounted) {
+          setState(() {
+            _fotoBytes = bytes;
+          });
+        }
+      });
+    }
+  }
+
+  void _pilihSumberFoto() {
+    Get.dialog(
+      AlertDialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18.r),
+        ),
+        title: Text(
+          'Foto Profil',
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.bold,
+            color: Colors.black87,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(
+                Icons.camera_alt_rounded,
+                color: BrandColors.brandPrimary500,
+              ),
+              title: Text(
+                'Kamera',
+                style: TextStyle(fontSize: 14.sp, color: Colors.black87),
+              ),
+              onTap: () {
+                Get.back();
+                _ambilFoto(ImageSource.camera);
+              },
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.photo_library_rounded,
+                color: BrandColors.brandPrimary500,
+              ),
+              title: Text(
+                'Galeri',
+                style: TextStyle(fontSize: 14.sp, color: Colors.black87),
+              ),
+              onTap: () {
+                Get.back();
+                _ambilFoto(ImageSource.gallery);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _ambilFoto(ImageSource source) async {
+    try {
+      final picked = await AmbilFoto.pilih(
+        source,
+        imageQuality: 70,
+        maxWidth: 800,
+      );
+
+      if (picked == null) return;
+
+      final bytes = await picked.readAsBytes();
+
+      if (!mounted) return;
+
+      setState(() {
+        _fotoProfil = picked;
+        _fotoBytes = bytes;
+        _fotoError = null;
+      });
+    } catch (e) {
+      debugPrint('Gagal memilih foto: $e');
+    }
   }
 
   @override
@@ -84,6 +180,65 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
 
                 SizedBox(height: screenHeight * 0.04),
+
+                /// FOTO PROFIL (WAJIB)
+                Center(
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        onTap: _pilihSumberFoto,
+                        child: Container(
+                          width: 96.r,
+                          height: 96.r,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: BrandColors.brandPrimary50,
+                            border: Border.all(
+                              color: _fotoError == null
+                                  ? BrandColors.brandPrimary200
+                                  : Colors.red,
+                              width: 2,
+                            ),
+                          ),
+                          child: ClipOval(
+                            child: _fotoBytes != null
+                                ? Image.memory(
+                                    _fotoBytes!,
+                                    fit: BoxFit.cover,
+                                    width: 96.r,
+                                    height: 96.r,
+                                  )
+                                : Icon(
+                                    Icons.person,
+                                    size: 42.sp,
+                                    color: BrandColors.brandPrimary500,
+                                  ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                      Text(
+                        _fotoBytes == null
+                            ? 'Foto profil (wajib)'
+                            : 'Ganti foto profil',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                          color: BrandColors.brandPrimary500,
+                        ),
+                      ),
+                      if (_fotoError != null) ...[
+                        SizedBox(height: 4.h),
+                        Text(
+                          _fotoError!,
+                          style: TextStyle(fontSize: 11.sp, color: Colors.red),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+
+                SizedBox(height: 20.h),
 
                 /// NAMA
                 TypographyStyles.bodyCaptionMedium(
@@ -200,6 +355,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ? null
                           : () {
                               if (_formKey.currentState!.validate()) {
+                                if (_fotoProfil == null) {
+                                  setState(() {
+                                    _fotoError =
+                                        'Harap unggah foto profil anda';
+                                  });
+
+                                  return;
+                                }
+
                                 if (_passController.text !=
                                     _konfirmPassController.text) {
                                   Get.snackbar(
@@ -230,6 +394,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     'phone_number': _nomorController.text,
 
                                     'password': _passController.text,
+
+                                    'foto_file': _fotoProfil,
                                   },
                                 );
                               }
