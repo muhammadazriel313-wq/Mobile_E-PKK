@@ -14,9 +14,24 @@ class ForgetPasswordText extends StatelessWidget {
       onTap: onTab,
       child: Align(
         alignment: Alignment.centerRight,
-        child: TypographyStyles.bodyCaptionSemiBold(
-          'Lupa password?',
-          color: TextColors.grey700,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TypographyStyles.bodyCaptionSemiBold(
+              'Lupa password? ',
+              color: TextColors.grey700,
+            ),
+            const Text(
+              'Hubungi admin',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF0066CC),
+                decoration: TextDecoration.underline,
+                decorationColor: Color(0xFF0066CC),
+              ),
+            ),
+          ],
         ),
       ),
     );

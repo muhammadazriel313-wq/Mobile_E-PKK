@@ -16,11 +16,6 @@ class TentangAplikasiContent extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         _buildBarisInfo(label: 'Versi', nilai: BantuanScreen.appVersion),
-        SizedBox(height: 8.h),
-        _buildBarisInfo(
-          label: 'Pengembang',
-          nilai: BantuanScreen.developerName,
-        ),
       ],
     );
   }

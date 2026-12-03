@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:epkk_nganjuk/features/akun/bantuan_screen.dart';
 import 'package:epkk_nganjuk/features/akun/panduan/admin_contact_helper.dart';
 
 class HubungiAdminContent extends StatelessWidget {
@@ -12,27 +11,6 @@ class HubungiAdminContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Icon(
-              Icons.schedule_rounded,
-              size: 16.sp,
-              color: Colors.grey.shade600,
-            ),
-            SizedBox(width: 6.w),
-            Expanded(
-              child: Text(
-                'Jam layanan: ${BantuanScreen.serviceHours}',
-                style: TextStyle(
-                  fontFamily: 'DMSans',
-                  fontSize: 12.sp,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: 14.h),
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(

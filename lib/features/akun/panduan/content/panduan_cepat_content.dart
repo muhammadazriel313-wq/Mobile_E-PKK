@@ -13,7 +13,7 @@ class PanduanCepatContent extends StatelessWidget {
           nomor: '1',
           judul: 'Masuk ke akun',
           uraian:
-              'Buka aplikasi lalu masukkan nomor telepon dan kata sandi yang telah terdaftar.',
+              'Buka aplikasi lalu masukkan nomor WhatsApp dan kata sandi akun yang telah terdaftar.',
         ),
         _buildItemPanduan(
           nomor: '2',
@@ -31,19 +31,19 @@ class PanduanCepatContent extends StatelessWidget {
           nomor: '4',
           judul: 'Menambah foto kegiatan',
           uraian:
-              'Tekan tombol Tambah Foto kegiatan pada beranda, pilih foto dokumentasi dari perangkat, isi keterangan kegiatan, lalu kirim.',
+              'Tekan tombol Upload Foto Kegiatan pada beranda, pilih sumber foto Kamera atau Galeri, isi keterangan kegiatan, lalu kirim.',
         ),
         _buildItemPanduan(
           nomor: '5',
           judul: 'Melihat riwayat',
           uraian:
-              'Pilih menu Riwayat di navigasi bawah untuk memeriksa laporan yang sedang berjalan maupun yang telah selesai.',
+              'Pilih tab Riwayat di navigasi bawah untuk memeriksa laporan yang sedang berjalan maupun yang telah selesai.',
         ),
         _buildItemPanduan(
           nomor: '6',
           judul: 'Mengubah kata sandi',
           uraian:
-              'Buka menu Profil, pilih Ubah Kata Sandi, masukkan kata sandi saat ini, lalu simpan kata sandi baru.',
+              'Buka tab Akun, pilih Ubah Kata Sandi, masukkan kata sandi saat ini, lalu simpan kata sandi baru.',
         ),
         SizedBox(height: 6.h),
         Container(

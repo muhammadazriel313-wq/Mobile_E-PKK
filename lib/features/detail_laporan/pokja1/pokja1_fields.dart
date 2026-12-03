@@ -21,14 +21,12 @@ class Pokja1FieldDefinition {
 class Pokja1Config {
   static bool isPokja1(String uuid) {
     return uuid.startsWith('KP1-') ||
-        uuid.startsWith('KP1B1-') ||
-        uuid.startsWith('KP1B2-');
+        uuid.startsWith('KP1B1-');
   }
 
   static String? getPokja1Category(String uuid) {
     if (uuid.startsWith('KP1-')) return 'kader_pokja1';
     if (uuid.startsWith('KP1B1-')) return 'penghayatan';
-    if (uuid.startsWith('KP1B2-')) return 'gotong_royong';
     return null;
   }
 
@@ -203,120 +201,10 @@ class Pokja1Config {
       section: 'PKBN',
       type: Pokja1InputType.text,
     ),
-
-    // INFORMASI TAMBAHAN
-    Pokja1FieldDefinition(
-      key: 'sumber_dana',
-      label: 'Sumber Dana',
-      section: 'INFORMASI TAMBAHAN',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'hasil_kegiatan',
-      label: 'Hasil Kegiatan',
-      section: 'INFORMASI TAMBAHAN',
-      type: Pokja1InputType.multiline,
-    ),
-  ];
-
-  /// 3. Gotong Royong (KP1B2-)
-  static const List<Pokja1FieldDefinition> fieldsGotongRoyong = [
-    // KERJA BAKTI
-    Pokja1FieldDefinition(
-      key: 'kerja_bakti_kegiatan',
-      label: 'Kegiatan',
-      section: 'KERJA BAKTI',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kerja_bakti_vol',
-      label: 'Volume',
-      section: 'KERJA BAKTI',
-      type: Pokja1InputType.number,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kerja_bakti_metode',
-      label: 'Metode',
-      section: 'KERJA BAKTI',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kerja_bakti_sasaran',
-      label: 'Sasaran',
-      section: 'KERJA BAKTI',
-      type: Pokja1InputType.text,
-    ),
-
-    // BANTUAN ANAK YATIM
-    Pokja1FieldDefinition(
-      key: 'bantuan_yatim_kegiatan',
-      label: 'Kegiatan',
-      section: 'BANTUAN ANAK YATIM',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'bantuan_yatim_vol',
-      label: 'Volume',
-      section: 'BANTUAN ANAK YATIM',
-      type: Pokja1InputType.number,
-    ),
-    Pokja1FieldDefinition(
-      key: 'bantuan_yatim_metode',
-      label: 'Metode',
-      section: 'BANTUAN ANAK YATIM',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'bantuan_yatim_sasaran',
-      label: 'Sasaran',
-      section: 'BANTUAN ANAK YATIM',
-      type: Pokja1InputType.text,
-    ),
-
-    // KEGIATAN SOSIAL
-    Pokja1FieldDefinition(
-      key: 'kegiatan_sosial_kegiatan',
-      label: 'Kegiatan',
-      section: 'KEGIATAN SOSIAL',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kegiatan_sosial_vol',
-      label: 'Volume',
-      section: 'KEGIATAN SOSIAL',
-      type: Pokja1InputType.number,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kegiatan_sosial_metode',
-      label: 'Metode',
-      section: 'KEGIATAN SOSIAL',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kegiatan_sosial_sasaran',
-      label: 'Sasaran',
-      section: 'KEGIATAN SOSIAL',
-      type: Pokja1InputType.text,
-    ),
-
-    // INFORMASI TAMBAHAN
-    Pokja1FieldDefinition(
-      key: 'sumber_dana',
-      label: 'Sumber Dana',
-      section: 'INFORMASI TAMBAHAN',
-      type: Pokja1InputType.text,
-    ),
-    Pokja1FieldDefinition(
-      key: 'hasil_kegiatan',
-      label: 'Hasil Kegiatan',
-      section: 'INFORMASI TAMBAHAN',
-      type: Pokja1InputType.multiline,
-    ),
   ];
 
   static List<Pokja1FieldDefinition> getFieldsForUuid(String uuid) {
     if (uuid.startsWith('KP1B1-')) return fieldsPenghayatan;
-    if (uuid.startsWith('KP1B2-')) return fieldsGotongRoyong;
     if (uuid.startsWith('KP1-')) return fieldsKaderPokja1;
     return const [];
   }

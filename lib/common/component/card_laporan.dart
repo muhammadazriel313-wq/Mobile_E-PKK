@@ -283,10 +283,7 @@ String getSubtitleFromUUID(String uuid) {
       return 'Kader Pokja I';
 
     case 'KP1B1':
-      return 'Penghayatan dan Pengamalan Pancasila';
-
-    case 'KP1B2':
-      return 'Gotong Royong';
+      return 'Penghayatan dan Pengamalan Pancasila - Gotong Royong';
 
     case 'KP2B1':
       return 'Pendidikan Ketrampilan';

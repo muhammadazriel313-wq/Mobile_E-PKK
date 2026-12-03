@@ -54,7 +54,6 @@ import 'package:epkk_nganjuk/features/pengumuman/riwayat_pengumuman_screen.dart'
 // ===== POKJA 1 =====
 import 'package:epkk_nganjuk/features/pages/pokja1/kaderpokja1/kader_pokja1_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja1/penghayatan/penghayatan_screen.dart';
-import 'package:epkk_nganjuk/features/pages/pokja1/gotongroyong/gotong_royong_screen.dart';
 
 // ===== POKJA 2 =====
 import 'package:epkk_nganjuk/features/pages/pokja2/pendidikan/pendidikan1_screen.dart';
@@ -124,7 +123,6 @@ class Routes {
   // ===== POKJA 1 =====
   static const KADER_POKJA1 = '/kader_pokja1';
   static const PENGHAYATAN = '/penghayatan';
-  static const GOTONG_ROYONG = '/gotong_royong';
 
   // ===== POKJA 2 =====
   static const PENDIDIKAN1 = '/pendidikan1';
@@ -241,7 +239,6 @@ class AppPages {
       name: Routes.PENGHAYATAN,
       page: () => PenghayatanPengamalanScreen(),
     ),
-    GetPage(name: Routes.GOTONG_ROYONG, page: () => GotongRoyongScreen()),
 
     // ===== POKJA 2 =====
     GetPage(name: Routes.PENDIDIKAN1, page: () => Pendidikan1Screen()),

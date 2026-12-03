@@ -1,6 +1,7 @@
 import 'package:epkk_nganjuk/common/colors.dart';
 import 'package:epkk_nganjuk/common/typography.dart';
 import 'package:epkk_nganjuk/core/validators/validator_auth.dart';
+import 'package:epkk_nganjuk/features/akun/panduan/admin_contact_helper.dart';
 import 'package:epkk_nganjuk/features/auth/auth_controller.dart';
 import 'package:epkk_nganjuk/features/auth/button/button_file.dart';
 import 'package:epkk_nganjuk/features/auth/component/footer_text.dart';
@@ -134,11 +135,11 @@ class _AuthScreenState extends State<AuthScreen> {
 
                       /// LUPA PASSWORD
                       ForgetPasswordText(
-                        onTab: () {
-                          Get.toNamed(
-                            Routes.RESET_PASSWORD,
-
-                            arguments: {'roleID': roleId, 'roleName': roleName},
+                        onTab: () async {
+                          await AdminContactHelper.lupaSandiWhatsApp(
+                            context,
+                            phoneNumber: _nomorController.text.trim(),
+                            roleName: roleName,
                           );
                         },
                       ),

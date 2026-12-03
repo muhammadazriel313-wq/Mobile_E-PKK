@@ -59,7 +59,7 @@ class MainScreen extends StatelessWidget {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.person_rounded),
-              label: 'Akun',
+              label: 'Profil',
             ),
           ],
         ),

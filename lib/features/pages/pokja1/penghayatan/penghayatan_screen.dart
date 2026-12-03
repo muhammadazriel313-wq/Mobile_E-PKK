@@ -69,9 +69,6 @@ class _PenghayatanPengamalanScreenState
   final pkbnMetodeController = TextEditingController();
   final pkbnSasaranController = TextEditingController();
 
-  final sumberDanaController = TextEditingController();
-  final hasilKegiatanController = TextEditingController();
-
   final _formKey = GlobalKey<FormState>();
 
   final PenghayatanPengamalanController penghayatanController = Get.put(
@@ -142,9 +139,6 @@ class _PenghayatanPengamalanScreenState
     pkbnMetodeController.text = data['pkbn_metode']?.toString() ?? '';
     pkbnSasaranController.text = data['pkbn_sasaran']?.toString() ?? '';
 
-    sumberDanaController.text = data['sumber_dana']?.toString() ?? '';
-    hasilKegiatanController.text = data['hasil_kegiatan']?.toString() ?? '';
-
     if (id_role.isEmpty) id_role = data['id_role']?.toString() ?? '';
     if (id_organization.isEmpty)
       id_organization = data['id_organization']?.toString() ?? '';
@@ -175,8 +169,6 @@ class _PenghayatanPengamalanScreenState
     pkbnVolController.clear();
     pkbnMetodeController.clear();
     pkbnSasaranController.clear();
-    sumberDanaController.clear();
-    hasilKegiatanController.clear();
   }
 
   @override
@@ -205,8 +197,6 @@ class _PenghayatanPengamalanScreenState
     pkbnVolController.dispose();
     pkbnMetodeController.dispose();
     pkbnSasaranController.dispose();
-    sumberDanaController.dispose();
-    hasilKegiatanController.dispose();
     super.dispose();
   }
 
@@ -248,9 +238,7 @@ class _PenghayatanPengamalanScreenState
         pkbnKegiatanController.text.trim().isNotEmpty ||
         pkbnVolController.text.trim().isNotEmpty ||
         pkbnMetodeController.text.trim().isNotEmpty ||
-        pkbnSasaranController.text.trim().isNotEmpty ||
-        sumberDanaController.text.trim().isNotEmpty ||
-        hasilKegiatanController.text.trim().isNotEmpty;
+        pkbnSasaranController.text.trim().isNotEmpty;
   }
 
   Map<String, dynamic> _collectFormData() {
@@ -282,8 +270,6 @@ class _PenghayatanPengamalanScreenState
       'pkbn_vol': pkbnVolController.text.trim(),
       'pkbn_metode': pkbnMetodeController.text.trim(),
       'pkbn_sasaran': pkbnSasaranController.text.trim(),
-      'sumber_dana': sumberDanaController.text.trim(),
-      'hasil_kegiatan': hasilKegiatanController.text.trim(),
     };
   }
 
@@ -510,7 +496,7 @@ class _PenghayatanPengamalanScreenState
         resizeToAvoidBottomInset: true,
         backgroundColor: Colors.white,
         appBar: AppBarSecondary(
-          title: 'Penghayatan Dan Pengamalan Pancasila',
+          title: 'Penghayatan Dan Pengamalan Pancasila - Gotong Royong',
           onBack: () async {
             final shouldPop = await _onWillPop();
             if (shouldPop && mounted) {
@@ -701,23 +687,6 @@ class _PenghayatanPengamalanScreenState
                             label: 'Sasaran',
                           ),
 
-                          // ============ INFORMASI TAMBAHAN ============
-                          _buildDivisiTitle('INFORMASI TAMBAHAN'),
-                          InputFormField(
-                            controller: sumberDanaController,
-                            hintText:
-                                'Masukkan Sumber Dana (cth: APBD, Swadaya)',
-                            label: 'Sumber Dana',
-                          ),
-                          SizedBox(height: 16.h),
-                          InputFormField(
-                            controller: hasilKegiatanController,
-                            hintText: 'Masukkan Hasil Kegiatan',
-                            label: 'Hasil Kegiatan',
-                            minLines: 3,
-                            maxLines: 5,
-                          ),
-
                           SizedBox(height: 36.h),
 
                           // ============ TOMBOL AKSI (DRAF & KIRIM) ============
@@ -838,20 +807,6 @@ class _PenghayatanPengamalanScreenState
                                                     pkbnSasaran:
                                                         pkbnSasaranController
                                                             .text,
-                                                    sumberDana:
-                                                        sumberDanaController
-                                                            .text
-                                                            .isNotEmpty
-                                                        ? sumberDanaController
-                                                              .text
-                                                        : null,
-                                                    hasilKegiatan:
-                                                        hasilKegiatanController
-                                                            .text
-                                                            .isNotEmpty
-                                                        ? hasilKegiatanController
-                                                              .text
-                                                        : null,
                                                   );
 
                                               final res = penghayatanController
