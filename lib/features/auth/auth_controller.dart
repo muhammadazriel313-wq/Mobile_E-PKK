@@ -12,6 +12,21 @@ import 'package:epkk_nganjuk/routes/app_routes.dart';
 import 'package:epkk_nganjuk/services/preferences/preferences_service.dart';
 import 'package:epkk_nganjuk/welcome/welcome_screen.dart';
 
+enum RegionCheckStatus {
+  available,
+  regionExists,
+  phoneExists,
+  networkError,
+  serverError,
+}
+
+class RegionCheckResult {
+  final RegionCheckStatus status;
+  final String message;
+
+  const RegionCheckResult({required this.status, this.message = ''});
+}
+
 class AuthController extends GetxController {
   final ApiHelper apiHelper = ApiHelper();
 
@@ -22,6 +37,7 @@ class AuthController extends GetxController {
   var isForgotPasswordLoading = false.obs;
 
   var errorMessage = ''.obs;
+  var lastRegisterStatus = RegionCheckStatus.available.obs;
 
   var authResponse = Rxn<LoginResponse>();
   var authResponses = Rxn<RegisterResponse>();
@@ -175,9 +191,17 @@ class AuthController extends GetxController {
     }
   }
 
+  bool _isNetworkDioError(DioException e) {
+    return e.type == DioExceptionType.connectionError ||
+        e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.response == null;
+  }
+
   /// ================= CEK BATASAN WILAYAH =================
-  /// Mengembalikan null jika wilayah tersedia, atau pesan error jika sudah terdaftar / gagal.
-  Future<String?> checkRegionAvailability({
+  /// Membedakan wilayah tersedia, wilayah sudah terdaftar, nomor sudah terdaftar, gangguan jaringan, dan error server.
+  Future<RegionCheckResult> checkRegionAvailability({
     required String roleId,
     required String subdistrict,
     required String village,
@@ -199,14 +223,53 @@ class AuthController extends GetxController {
       );
 
       if (response.statusCode == 200) {
-        return null;
+        return const RegionCheckResult(status: RegionCheckStatus.available);
       }
 
-      return (response.data is Map ? response.data['message'] : null)
-              ?.toString() ??
+      final body = response.data;
+      final msg =
+          (body is Map ? body['message'] : null)?.toString() ??
           'Wilayah sudah memiliki akun terdaftar.';
-    } catch (e) {
-      return ApiHelper.pesanGalat(e);
+      return RegionCheckResult(
+        status: RegionCheckStatus.serverError,
+        message: msg,
+      );
+    } on DioException catch (e) {
+      if (_isNetworkDioError(e)) {
+        return RegionCheckResult(
+          status: RegionCheckStatus.networkError,
+          message: ApiHelper.pesanGalat(e),
+        );
+      }
+
+      final code = e.response?.statusCode;
+      final data = e.response?.data;
+      final conflictType =
+          (data is Map ? data['conflict_type'] : null)?.toString() ?? '';
+      final msg = ApiHelper.pesanGalat(e);
+
+      if (code == 409) {
+        if (conflictType == 'phone') {
+          return RegionCheckResult(
+            status: RegionCheckStatus.phoneExists,
+            message: msg,
+          );
+        }
+        return RegionCheckResult(
+          status: RegionCheckStatus.regionExists,
+          message: msg,
+        );
+      }
+
+      return RegionCheckResult(
+        status: RegionCheckStatus.serverError,
+        message: msg,
+      );
+    } catch (_) {
+      return const RegionCheckResult(
+        status: RegionCheckStatus.serverError,
+        message: 'Terjadi kesalahan saat memeriksa wilayah. Coba lagi.',
+      );
     } finally {
       isCheckingRegion.value = false;
     }
@@ -220,13 +283,15 @@ class AuthController extends GetxController {
     required String id_village,
     required String role_id,
     required String id_organization,
-    required String kode_otp,
+    String kode_otp = '',
     required String password,
     XFile? foto,
+    bool showErrorSnackbar = true,
   }) async {
     isAuthRegister.value = true;
     authResponses.value = null;
     errorMessage.value = '';
+    lastRegisterStatus.value = RegionCheckStatus.available;
 
     try {
       final data = <String, dynamic>{
@@ -282,30 +347,76 @@ class AuthController extends GetxController {
         return true;
       } else {
         errorMessage.value = result.message;
+        lastRegisterStatus.value = RegionCheckStatus.serverError;
 
-        Get.snackbar(
-          'Gagal',
-          result.message,
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
+        if (showErrorSnackbar) {
+          Get.snackbar(
+            'Gagal Mendaftar',
+            result.message,
+            snackPosition: SnackPosition.TOP,
+            backgroundColor: Colors.red,
+            colorText: Colors.white,
+          );
+        }
         return false;
       }
-    } catch (e) {
+    } on DioException catch (e) {
       final errorDesc = ApiHelper.pesanGalat(e);
       errorMessage.value = errorDesc;
 
-      Get.snackbar(
-        'Pendaftaran Ditolak',
-        errorDesc,
-        snackPosition: SnackPosition.TOP,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-        margin: const EdgeInsets.all(12),
-        borderRadius: 12,
-        duration: const Duration(seconds: 4),
-      );
+      String snackTitle = 'Pendaftaran Gagal';
+      if (_isNetworkDioError(e)) {
+        lastRegisterStatus.value = RegionCheckStatus.networkError;
+        snackTitle = 'Gangguan Jaringan';
+      } else if (e.response?.statusCode == 409) {
+        final resData = e.response?.data;
+        final conflictType =
+            (resData is Map ? resData['conflict_type'] : null)?.toString() ??
+            '';
+        if (conflictType == 'phone') {
+          lastRegisterStatus.value = RegionCheckStatus.phoneExists;
+          snackTitle = 'Nomor Sudah Terdaftar';
+        } else {
+          lastRegisterStatus.value = RegionCheckStatus.regionExists;
+          snackTitle = 'Wilayah Sudah Terdaftar';
+        }
+      } else {
+        lastRegisterStatus.value = RegionCheckStatus.serverError;
+      }
+
+      if (showErrorSnackbar) {
+        Get.snackbar(
+          snackTitle,
+          errorDesc,
+          snackPosition: SnackPosition.TOP,
+          backgroundColor:
+              lastRegisterStatus.value == RegionCheckStatus.networkError
+              ? Colors.orange.shade700
+              : Colors.red,
+          colorText: Colors.white,
+          margin: const EdgeInsets.all(12),
+          borderRadius: 12,
+          duration: const Duration(seconds: 4),
+        );
+      }
+      return false;
+    } catch (e) {
+      final errorDesc = ApiHelper.pesanGalat(e);
+      errorMessage.value = errorDesc;
+      lastRegisterStatus.value = RegionCheckStatus.serverError;
+
+      if (showErrorSnackbar) {
+        Get.snackbar(
+          'Pendaftaran Gagal',
+          errorDesc,
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+          margin: const EdgeInsets.all(12),
+          borderRadius: 12,
+          duration: const Duration(seconds: 4),
+        );
+      }
       return false;
     } finally {
       isAuthRegister.value = false;

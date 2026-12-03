@@ -99,6 +99,50 @@ class AdminContactHelper {
     await _launchWhatsAppWithMessage(cleanNumber, pesan);
   }
 
+  static Future<void> wilayahSudahTerdaftarWhatsApp(
+    BuildContext context, {
+    String? roleName,
+    String? subdistrict,
+    String? village,
+    String? fullName,
+    String? phoneNumber,
+  }) async {
+    final cleanNumber = await _fetchAdminWhatsAppNumber();
+
+    final cleanRole = (roleName ?? '').trim();
+    final cleanSubdistrict = (subdistrict ?? '').trim();
+    final cleanVillage = (village ?? '').trim();
+    final cleanName = (fullName ?? '').trim();
+    final cleanPhone = (phoneNumber ?? '').trim();
+
+    String wilayah = '';
+    if (cleanVillage.isNotEmpty && cleanSubdistrict.isNotEmpty) {
+      wilayah = '$cleanVillage, Kec. $cleanSubdistrict';
+    } else if (cleanSubdistrict.isNotEmpty) {
+      wilayah = 'Kec. $cleanSubdistrict';
+    } else if (cleanVillage.isNotEmpty) {
+      wilayah = cleanVillage;
+    }
+
+    String pesan = 'Halo Admin E-PKK Kabupaten Nganjuk, saya ingin mendaftarkan akun';
+    if (cleanRole.isNotEmpty && cleanRole != 'Tidak diketahui') {
+      pesan += ' $cleanRole';
+    }
+    if (wilayah.isNotEmpty) {
+      pesan += ' untuk wilayah $wilayah';
+    }
+    if (cleanName.isNotEmpty || cleanPhone.isNotEmpty) {
+      final detail = [
+        if (cleanName.isNotEmpty) 'Nama: $cleanName',
+        if (cleanPhone.isNotEmpty) 'No. WA: $cleanPhone',
+      ].join(', ');
+      pesan += ' ($detail)';
+    }
+    pesan += ', namun wilayah tersebut sudah memiliki akun terdaftar. Mohon bantuannya.';
+
+    await _launchWhatsAppWithMessage(cleanNumber, pesan);
+  }
+
   static Future<void> hubungiAdminWhatsApp(BuildContext context) async {
     String userName = '';
     String userPhone = '';
