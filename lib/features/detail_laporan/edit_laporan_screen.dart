@@ -442,7 +442,10 @@ class _EditLaporanScreenState extends State<EditLaporanScreen> {
       ),
 
       items: kJabatanOptions
-          .map((j) => DropdownMenuItem<String>(value: j, child: Text(j)))
+          .map((j) => DropdownMenuItem<String>(
+                value: j,
+                child: Text(labelJabatan(j)),
+              ))
           .toList(),
 
       onChanged: (value) => _formData['jabatan'] = value,
