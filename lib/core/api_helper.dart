@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 ///
 ///   flutter run (mode debug) -> server LOKAL, dicari otomatis berurutan:
 ///        1) php artisan serve (Laragon) : http://127.0.0.1:8000/api
-///        2) XAMPP (Apache)              : http://localhost/Website_E-PKK/public/api
+///        2) XAMPP (Apache)              : http://localhost/Website_PKK/public/api
 ///      Aplikasi memakai alamat pertama yang menjawab. Jadi pengguna XAMPP
 ///      maupun Laragon cukup `flutter run`, tanpa mengubah kode.
 ///   build rilis              -> server PRODUKSI (hosting)
@@ -24,12 +24,12 @@ class ApiHelper {
 
   static const List<String> _kandidatWeb = [
     'http://127.0.0.1:8000/api', // php artisan serve (Laragon)
-    'http://localhost/Website_E-PKK/public/api', // XAMPP
+    'http://localhost/Website_PKK/public/api', // XAMPP
   ];
 
   static const List<String> _kandidatEmulator = [
     'http://10.0.2.2:8000/api',
-    'http://10.0.2.2/Website_E-PKK/public/api',
+    'http://10.0.2.2/Website_PKK/public/api',
   ];
 
   /// Indeks alamat yang terakhir berhasil dipakai.

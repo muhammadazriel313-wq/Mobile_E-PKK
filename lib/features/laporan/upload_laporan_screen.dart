@@ -1,6 +1,5 @@
 import 'package:epkk_nganjuk/features/draft/draft_badge_icon.dart';
 import 'package:epkk_nganjuk/common/appbar/custom_appbar.dart';
-import 'package:epkk_nganjuk/common/colors.dart';
 import 'package:epkk_nganjuk/features/auth/button/card_button_actions.dart';
 import 'package:epkk_nganjuk/routes/app_routes.dart';
 import 'package:flutter/material.dart';
@@ -92,29 +91,12 @@ class UploadLaporanScreen extends StatelessWidget {
                         _space(),
 
                         _buildMenu(
-                          title: 'Penghayatan & Pengamalan Pancasila',
+                          title:
+                              'Penghayatan dan Pengamalan Pancasila - Gotong Royong',
                           route: Routes.PENGHAYATAN,
                           color1: const Color(0xFFFFF4C6),
                           color2: const Color(0xFFFFE990),
                           image: 'assets/images/ic_garuda.png',
-                          args: _args(
-                            idUser,
-                            fullName,
-                            idRole,
-                            role,
-                            idOrganization,
-                            'Kader Pokja I',
-                          ),
-                        ),
-
-                        _space(),
-
-                        _buildMenu(
-                          title: 'Gotong Royong',
-                          route: Routes.GOTONG_ROYONG,
-                          color1: ButtonActionsColors.fillGotong,
-                          color2: ButtonActionsColors.strokeGotong,
-                          image: 'assets/images/ic_gotong_royong.png',
                           args: _args(
                             idUser,
                             fullName,

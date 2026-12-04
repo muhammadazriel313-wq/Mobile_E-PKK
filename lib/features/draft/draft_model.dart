@@ -3,7 +3,7 @@ import 'dart:convert';
 class DraftModel {
   final String id; // UUID
   final String idAkun; // id_user
-  final String jenis; // 'pancasila', 'gotong_royong', 'kader_pokja1', 'galeri'
+  final String jenis; // 'pancasila', 'kader_pokja1', 'galeri'
   final Map<String, dynamic> dataForm;
   final List<String> daftarFoto; // Local paths
   final String tanggalDibuat; // ISO 8601 string
@@ -111,17 +111,7 @@ class DraftModel {
           final val = dataForm[k]?.toString().trim() ?? '';
           if (val.isNotEmpty) return val;
         }
-        return 'Penghayatan & Pengamalan Pancasila';
-      case 'gotong_royong':
-        for (final k in [
-          'kerja_bakti_kegiatan',
-          'bantuan_yatim_kegiatan',
-          'kegiatan_sosial_kegiatan',
-        ]) {
-          final val = dataForm[k]?.toString().trim() ?? '';
-          if (val.isNotEmpty) return val;
-        }
-        return 'Gotong Royong';
+        return 'Penghayatan dan Pengamalan Pancasila - Gotong Royong';
       case 'kader_pokja1':
         final umum = dataForm['kader_umum']?.toString().trim() ?? '';
         final khusus = dataForm['kader_khusus']?.toString().trim() ?? '';
@@ -246,9 +236,7 @@ class DraftModel {
   String getJudulJenis() {
     switch (jenis) {
       case 'pancasila':
-        return 'Pengamalan Pancasila';
-      case 'gotong_royong':
-        return 'Gotong Royong';
+        return 'Penghayatan dan Pengamalan Pancasila - Gotong Royong';
       case 'kader_pokja1':
         return 'Kader Pokja 1';
       case 'galeri':

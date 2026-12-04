@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:epkk_nganjuk/features/draft/draft_model.dart';
 import 'package:epkk_nganjuk/features/laporan/laporan_umum/laporan_umum_controller.dart';
 import 'package:epkk_nganjuk/features/laporan/upload_galeri/upload_galerii_controller.dart';
-import 'package:epkk_nganjuk/features/pages/pokja1/gotongroyong/gotong_royong_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja1/kaderpokja1/kader_pokja1_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja2/pendidikan/pendidikan_ketrampilan_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja2/pengembangan/pengembangan_kehidupan_controller.dart';
@@ -55,14 +54,8 @@ class DraftRegistry {
   static final Map<String, DraftRegistration> entries = {
     'pancasila': DraftRegistration(
       key: 'pancasila',
-      title: 'Penghayatan & Pengamalan Pancasila',
+      title: 'Penghayatan dan Pengamalan Pancasila - Gotong Royong',
       route: Routes.PENGHAYATAN,
-    ),
-    'gotong_royong': DraftRegistration(
-      key: 'gotong_royong',
-      title: 'Gotong Royong',
-      route: Routes.GOTONG_ROYONG,
-      sender: _sendGotongRoyong,
     ),
     'kader_pokja1': DraftRegistration(
       key: 'kader_pokja1',
@@ -182,36 +175,6 @@ class DraftRegistry {
 
   static List<String> get galeriJenis =>
       entries.values.where((entry) => entry.galeri).map((entry) => entry.key).toList();
-
-  static Future<DraftSendResult> _sendGotongRoyong(DraftModel draft) async {
-    final controller = Get.isRegistered<GotongRoyongController>()
-        ? Get.find<GotongRoyongController>()
-        : Get.put(GotongRoyongController());
-    final data = draft.dataForm;
-    final success = await controller.submitGotongRoyong(
-      idUser: draft.idAkun,
-      idRole: data['id_role']?.toString() ?? '',
-      idOrganization: data['id_organization']?.toString() ?? '',
-      kerjaBaktiKegiatan: data['kerja_bakti_kegiatan']?.toString(),
-      kerjaBaktiVol: data['kerja_bakti_vol']?.toString(),
-      kerjaBaktiMetode: data['kerja_bakti_metode']?.toString(),
-      kerjaBaktiSasaran: data['kerja_bakti_sasaran']?.toString(),
-      bantuanYatimKegiatan: data['bantuan_yatim_kegiatan']?.toString(),
-      bantuanYatimVol: data['bantuan_yatim_vol']?.toString(),
-      bantuanYatimMetode: data['bantuan_yatim_metode']?.toString(),
-      bantuanYatimSasaran: data['bantuan_yatim_sasaran']?.toString(),
-      kegiatanSosialKegiatan: data['kegiatan_sosial_kegiatan']?.toString(),
-      kegiatanSosialVol: data['kegiatan_sosial_vol']?.toString(),
-      kegiatanSosialMetode: data['kegiatan_sosial_metode']?.toString(),
-      kegiatanSosialSasaran: data['kegiatan_sosial_sasaran']?.toString(),
-      sumberDana: data['sumber_dana']?.toString(),
-      hasilKegiatan: data['hasil_kegiatan']?.toString(),
-    );
-    return DraftSendResult(
-      success: success,
-      message: success ? null : controller.errorMessage.value,
-    );
-  }
 
   static Future<DraftSendResult> _sendKaderPokja1(DraftModel draft) async {
     final controller = Get.isRegistered<UploadReportController>()

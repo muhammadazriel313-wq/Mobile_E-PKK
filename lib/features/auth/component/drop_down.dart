@@ -11,6 +11,8 @@ class DropdownComponent extends StatelessWidget {
   final String errorKosong;
   final String svgIconPath;
   final List<String> listItem;
+  /// Label tampilan untuk tiap item (opsional). Nilai yang dikirim tetap listItem.
+  final List<String>? labelItem;
   final ValueChanged<String> onChanged;
   final String? selectedValue;
   final double? maxHeight;
@@ -21,6 +23,7 @@ class DropdownComponent extends StatelessWidget {
     required this.randomlabel,
     required this.errorKosong,
     required this.listItem,
+    this.labelItem,
     required this.hintText,
     required this.svgIconPath,
     required this.onChanged,
@@ -77,11 +80,15 @@ class DropdownComponent extends StatelessWidget {
         ),
 
         /// 🔥 INI SUDAH BENAR (TIDAK MERAH)
-        items: listItem.map((item) {
+        items: listItem.asMap().entries.map((entry) {
+          final item = entry.value;
+          final label = labelItem != null && entry.key < labelItem!.length
+              ? labelItem![entry.key]
+              : item;
           return DropdownMenuItem<String>(
             value: item,
             child: Text(
-              item,
+              label,
               style: TextStyle(fontSize: 14.sp, color: Colors.grey.shade700),
             ),
           );

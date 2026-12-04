@@ -1,5 +1,6 @@
 import 'package:epkk_nganjuk/common/colors.dart';
 import 'package:epkk_nganjuk/common/typography.dart';
+import 'package:epkk_nganjuk/features/akun/panduan/admin_contact_helper.dart';
 import 'package:epkk_nganjuk/features/auth/auth_controller.dart';
 import 'package:epkk_nganjuk/features/auth/button/button_file.dart';
 import 'package:epkk_nganjuk/features/auth/component/drop_down.dart';
@@ -11,6 +12,7 @@ import 'package:epkk_nganjuk/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:zoom_tap_animation/zoom_tap_animation.dart';
 
 class PickRoleScreen extends StatelessWidget {
@@ -168,74 +170,92 @@ class PickRoleScreen extends StatelessWidget {
 
                 /// BUTTON
                 ZoomTapAnimation(
-                  child: ButtonFill(
-                    text: 'Lanjut',
-                    textColor: Colors.white,
+                  child: Obx(() {
+                    final isBusy =
+                        authController.isCheckingRegion.value ||
+                        authController.isAuthRegister.value;
+                    final buttonText = authController.isCheckingRegion.value
+                        ? 'Memeriksa Wilayah...'
+                        : (authController.isAuthRegister.value
+                              ? 'Mendaftarkan Akun...'
+                              : 'Daftar');
 
-                    onPressed: () async {
-                      if (_formKey.currentState!.validate()) {
-                        try {
-                          authController
-                              // Bypass OTP: generate kode dulu
-                              .generateRandomNumber();
-                          // Coba kirim OTP, tapi tidak blokir flow jika gagal (mode bypass)
-                          try {
-                            await authController.sendOtpViaWhatsApp(
-                              phone_number,
-                              authController.generatedOtp,
-                            );
-                          } catch (_) {
-                            // Abaikan error pengiriman OTP (mode bypass aktif)
-                            // Kode OTP bypass = 1234, masukkan di halaman verifikasi
-                          }
+                    return ButtonFill(
+                      text: buttonText,
+                      textColor: Colors.white,
+                      isLoading: isBusy,
 
-                          Get.toNamed(
-                            Routes.VERIFICATION,
+                      onPressed: isBusy
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                final subdistrict =
+                                    pickRoleController.kecamatanSelected.value;
+                                final village =
+                                    pickRoleController.selectedDesa.value;
 
-                            arguments: {
-                              'role_id': role_id,
+                                // Cek batasan 1 akun per wilayah sebelum langsung mendaftar
+                                final regionResult = await authController
+                                    .checkRegionAvailability(
+                                      roleId: role_id,
+                                      subdistrict: subdistrict,
+                                      village: village,
+                                      phoneNumber: phone_number,
+                                    );
 
-                              'role_name': role_name,
+                                if (regionResult.status !=
+                                    RegionCheckStatus.available) {
+                                  if (!context.mounted) return;
+                                  _showRegistrationIssueDialog(
+                                    context: context,
+                                    status: regionResult.status,
+                                    message: regionResult.message,
+                                    roleName: role_name,
+                                    subdistrict: subdistrict,
+                                    village: village,
+                                    fullName: full_name,
+                                    phoneNumber: phone_number,
+                                  );
+                                  return;
+                                }
 
-                              'full_name': full_name,
+                                // Langsung daftar tanpa kode OTP
+                                final registered = await authController
+                                    .authRegisterController(
+                                      full_name: full_name,
+                                      phone_number: phone_number,
+                                      id_subdistrict: subdistrict,
+                                      id_village: village,
+                                      role_id: role_id,
+                                      id_organization: pickRoleController
+                                          .selectedRoleBidangID
+                                          .value
+                                          .toString(),
+                                      password: password,
+                                      kode_otp: '',
+                                      foto: foto_file is XFile
+                                          ? foto_file
+                                          : null,
+                                      showErrorSnackbar: false,
+                                    );
 
-                              'phone_number': phone_number,
-
-                              'password': password,
-
-                              'id_subdistrict':
-                                  pickRoleController.kecamatanSelected.value,
-
-                              'id_village':
-                                  pickRoleController.selectedDesa.value,
-
-                              'organization_name':
-                                  pickRoleController.selectedRoleBidang.value,
-
-                              'id_organization':
-                                  pickRoleController.selectedRoleBidangID.value,
-
-                              'kode_otp': authController.generatedOtp,
-
-                              'foto_file': foto_file,
+                                if (!registered && context.mounted) {
+                                  _showRegistrationIssueDialog(
+                                    context: context,
+                                    status:
+                                        authController.lastRegisterStatus.value,
+                                    message: authController.errorMessage.value,
+                                    roleName: role_name,
+                                    subdistrict: subdistrict,
+                                    village: village,
+                                    fullName: full_name,
+                                    phoneNumber: phone_number,
+                                  );
+                                }
+                              }
                             },
-                          );
-                        } catch (e) {
-                          Get.snackbar(
-                            'Error',
-
-                            'Kode OTP bypass = 1234',
-
-                            snackPosition: SnackPosition.TOP,
-
-                            backgroundColor: Colors.red.shade50,
-
-                            colorText: Colors.red.shade800,
-                          );
-                        }
-                      }
-                    },
-                  ),
+                    );
+                  }),
                 ),
 
                 SizedBox(height: 25.h),
@@ -243,6 +263,126 @@ class PickRoleScreen extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  void _showRegistrationIssueDialog({
+    required BuildContext context,
+    required RegionCheckStatus status,
+    required String message,
+    required String roleName,
+    required String subdistrict,
+    required String village,
+    required String fullName,
+    required String phoneNumber,
+  }) {
+    late final String title;
+    late final IconData icon;
+    late final Color iconColor;
+    final bool isRegionExists = status == RegionCheckStatus.regionExists;
+
+    switch (status) {
+      case RegionCheckStatus.regionExists:
+        title = 'Wilayah Sudah Terdaftar';
+        icon = Icons.warning_amber_rounded;
+        iconColor = Colors.red.shade600;
+        break;
+      case RegionCheckStatus.networkError:
+        title = 'Gangguan Jaringan';
+        icon = Icons.wifi_off_rounded;
+        iconColor = Colors.orange.shade700;
+        break;
+      case RegionCheckStatus.phoneExists:
+        title = 'Nomor Sudah Terdaftar';
+        icon = Icons.phone_disabled_rounded;
+        iconColor = Colors.red.shade600;
+        break;
+      case RegionCheckStatus.serverError:
+      case RegionCheckStatus.available:
+        title = 'Pendaftaran Gagal';
+        icon = Icons.error_outline_rounded;
+        iconColor = Colors.red.shade600;
+        break;
+    }
+
+    Get.dialog(
+      AlertDialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Row(
+          children: [
+            Icon(icon, color: iconColor),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: Text.rich(
+          TextSpan(
+            style: const TextStyle(
+              fontSize: 14,
+              color: Colors.black87,
+              height: 1.4,
+            ),
+            children: [
+              TextSpan(
+                text: isRegionExists ? '${message.trim()} ' : message,
+              ),
+              if (isRegionExists)
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.baseline,
+                  baseline: TextBaseline.alphabetic,
+                  child: GestureDetector(
+                    onTap: () async {
+                      Get.back();
+                      await AdminContactHelper.wilayahSudahTerdaftarWhatsApp(
+                        context,
+                        roleName: roleName,
+                        subdistrict: subdistrict,
+                        village: village,
+                        fullName: fullName,
+                        phoneNumber: phoneNumber,
+                      );
+                    },
+                    child: const Text(
+                      'Hubungi admin',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF0066CC),
+                        fontWeight: FontWeight.w600,
+                        decoration: TextDecoration.underline,
+                        decorationColor: Color(0xFF0066CC),
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text(
+              isRegionExists ? 'Tutup' : 'Mengerti',
+              style: TextStyle(
+                color: isRegionExists
+                    ? Colors.grey.shade700
+                    : const Color(0xFF3F8FC1),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

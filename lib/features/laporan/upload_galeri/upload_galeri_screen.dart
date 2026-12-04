@@ -441,7 +441,6 @@ class _UploadGaleriPageState extends State<UploadGaleriPage> {
       _bidangList = [
         'Kader Pokja I',
         'Penghayatan & Pengamalan Pancasila',
-        'Gotong Royong',
       ];
     } else if (id_organization == '2') {
       _bidangList = [
@@ -882,6 +881,8 @@ class _UploadGaleriPageState extends State<UploadGaleriPage> {
                           errorKosong: 'Pilih jabatan',
                           svgIconPath: 'assets/icons/ic_user_tag.svg',
                           listItem: kJabatanOptions,
+                          labelItem:
+                              kJabatanOptions.map(labelJabatan).toList(),
                           onChanged: (value) {
                             setState(() {
                               _selectedJabatan = value;
@@ -934,6 +935,12 @@ class _UploadGaleriPageState extends State<UploadGaleriPage> {
                         errorKosong: 'Pilih bidang',
                         svgIconPath: 'assets/icons/ic_user_tag.svg',
                         listItem: _bidangList,
+                        labelItem: id_organization == '1'
+                            ? const [
+                                'Kader Pokja I',
+                                'Penghayatan dan Pengamalan Pancasila - Gotong Royong',
+                              ]
+                            : null,
                         onChanged: (value) {
                           setState(() {
                             _selectedBidang = value;
