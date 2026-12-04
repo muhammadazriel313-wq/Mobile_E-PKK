@@ -466,6 +466,7 @@ class DetailLaporanScreen extends StatelessWidget {
       'id_pokja4_bidang1',
       'id_pokja4_bidang2',
       'id_pokja4_bidang3',
+      'id_pokja4_bidang4',
       'id_laporan_umum',
       'status',
       'created_at',
@@ -643,6 +644,15 @@ class DetailLaporanScreen extends StatelessWidget {
 
       case 'keterangan':
         return 'Keterangan';
+
+      case 'kesehatan':
+        return 'Kesehatan';
+
+      case 'kelestarian_lingkungan_hidup':
+        return 'Kelestarian Lingkungan Hidup';
+
+      case 'perencanaan_sehat':
+        return 'Perencanaan Sehat';
 
       default:
         return fieldName.replaceAll('_', ' ').capitalizeFirst ?? fieldName;

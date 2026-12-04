@@ -305,7 +305,7 @@ class _PerencanaanSehatScreenState extends State<PerencanaanSehatScreen> {
         resizeToAvoidBottomInset: true,
         backgroundColor: Colors.white,
         appBar: AppBarPrimary(
-          title: 'Jumlah Rumah Yang Memiliki',
+          title: 'Perencanaan Sehat',
           actionWidget: DraftBadgeIcon(
             scope: DraftScope.laporan,
             arguments: {

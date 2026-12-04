@@ -476,6 +476,15 @@ class _EditLaporanScreenState extends State<EditLaporanScreen> {
       case 'keterangan':
         return 'Keterangan';
 
+      case 'kesehatan':
+        return 'Kesehatan';
+
+      case 'kelestarian_lingkungan_hidup':
+        return 'Kelestarian Lingkungan Hidup';
+
+      case 'perencanaan_sehat':
+        return 'Perencanaan Sehat';
+
       default:
         return fieldName.replaceAll('_', ' ').capitalizeFirst ?? fieldName;
     }

@@ -188,13 +188,21 @@ class DraftModel {
           return 'Posyandu: ${posyandu.isEmpty ? "0" : posyandu}, Lansia: ${lansia.isEmpty ? "0" : lansia}';
         }
         return 'Kesehatan';
+      case 'program_unggulan':
+        final kesehatan = dataForm['kesehatan']?.toString().trim() ?? '';
+        final kelestarian =
+            dataForm['kelestarian_lingkungan_hidup']?.toString().trim() ?? '';
+        if (kesehatan.isNotEmpty || kelestarian.isNotEmpty) {
+          return 'Kesehatan: ${kesehatan.isEmpty ? "0" : kesehatan}, Kelestarian: ${kelestarian.isEmpty ? "0" : kelestarian}';
+        }
+        return 'Program Unggulan';
       case 'perencanaan':
         final pus = dataForm['J_Psubur']?.toString().trim() ?? '';
         final wus = dataForm['J_Wsubur']?.toString().trim() ?? '';
         if (pus.isNotEmpty || wus.isNotEmpty) {
           return 'PUS: ${pus.isEmpty ? "0" : pus}, WUS: ${wus.isEmpty ? "0" : wus}';
         }
-        return 'Jumlah Rumah Yang Memiliki';
+        return 'Perencanaan Sehat';
       case 'kelestarian':
         final jamban = dataForm['jamban']?.toString().trim() ?? '';
         final pdam = dataForm['pdam']?.toString().trim() ?? '';
@@ -263,8 +271,10 @@ class DraftModel {
         return 'Kader Pokja IV';
       case 'kesehatan':
         return 'Kesehatan';
+      case 'program_unggulan':
+        return 'Program Unggulan';
       case 'perencanaan':
-        return 'Jumlah Rumah Yang Memiliki';
+        return 'Perencanaan Sehat';
       case 'kelestarian':
         return 'Kelestarian Lingkungan';
       case 'inovasi_kegiatan':
