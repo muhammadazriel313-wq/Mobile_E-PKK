@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:epkk_nganjuk/core/api_helper.dart';
+import 'package:epkk_nganjuk/features/Riwayat/riwayat_controller.dart';
 import 'package:epkk_nganjuk/features/Riwayat/riwayat_model.dart';
 import 'package:epkk_nganjuk/features/home/kebun/kebun_laporan_controller.dart';
 import 'package:epkk_nganjuk/features/home/nav_controller.dart';
@@ -10,7 +11,6 @@ import 'package:epkk_nganjuk/features/notifikasi/notifikasi_screen.dart';
 import 'package:epkk_nganjuk/features/pengumuman/pengumuman_controller.dart';
 import 'package:epkk_nganjuk/features/pengumuman/pengumuman_model.dart';
 import 'package:epkk_nganjuk/services/preferences/preferences_service.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -124,16 +124,12 @@ class NotifikasiController extends GetxController with WidgetsBindingObserver {
       }
 
       try {
-        final response = await _api.get(
-          '/riwayat',
-          queryParameters: {
-            'user_id': _idUser,
-            'user_role': _idRole,
-            'user_org': _idOrg,
-          },
+        final hasil = await RiwayatController.fetchAllRiwayat(
+          apiHelper: _api,
+          idUser: _idUser,
+          idRole: _idRole,
+          idOrganization: _idOrg,
         );
-
-        final hasil = RiwayatResponse.fromJson(response.data);
         if (hasil.statusCode == 200) {
           // Kebun Laporan memakai data yang sama (tanpa permintaan ganda).
           if (Get.isRegistered<KebunLaporanController>()) {

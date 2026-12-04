@@ -37,7 +37,7 @@ class PerumahanController extends GetxController {
         'tidak_layak': int.tryParse(tidakLayak) ?? 0,
         'id_role': idRole,
         'id_organization': idOrganization,
-        if (catatan != null) 'catatan': catatan,
+        'catatan': ?catatan,
       };
 
       final response = await apiHelper.post('/report/perumahan', data: data);

@@ -11,13 +11,13 @@ class ButtonFill extends StatelessWidget {
   final double fontSize;
 
   const ButtonFill({
-    Key? key,
+    super.key,
     required this.text,
     required this.textColor,
     this.fontSize = 16,
     this.onPressed,
     this.isLoading = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

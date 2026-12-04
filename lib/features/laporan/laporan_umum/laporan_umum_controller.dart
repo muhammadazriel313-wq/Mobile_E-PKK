@@ -76,7 +76,7 @@ class LaporanUmumController extends GetxController {
           'bantuan_perempuan': bantuanPerempuan,
           'id_role': idRole,
           'id_organization': idOrganization,
-          if (catatan != null) 'catatan': catatan,
+          'catatan': ?catatan,
           'keterangan': (keterangan ?? '').trim(),
         },
       );

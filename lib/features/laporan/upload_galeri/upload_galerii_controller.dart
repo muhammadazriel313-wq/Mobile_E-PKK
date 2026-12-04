@@ -64,10 +64,10 @@ class GaleriController extends GetxController {
           'bidang': bidang,
           'id_role': idRole,
           'id_organization': idOrganization,
-          if (lokasi != null) 'lokasi': lokasi,
-          if (latitude != null) 'latitude': latitude,
-          if (longitude != null) 'longitude': longitude,
-          if (status != null) 'status': status,
+          'lokasi': ?lokasi,
+          'latitude': ?latitude,
+          'longitude': ?longitude,
+          'status': ?status,
         },
       );
 

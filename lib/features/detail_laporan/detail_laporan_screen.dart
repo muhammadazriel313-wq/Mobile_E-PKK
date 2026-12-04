@@ -15,6 +15,7 @@ class DetailLaporanScreen extends StatelessWidget {
   final String status;
   final DateTime createdAt;
   final int idOrganization;
+  final Map<String, dynamic>? extraDetail;
 
   const DetailLaporanScreen({
     super.key,
@@ -24,15 +25,18 @@ class DetailLaporanScreen extends StatelessWidget {
     required this.status,
     required this.createdAt,
     required this.idOrganization,
+    this.extraDetail,
   });
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(DetailLaporanController());
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.loadDetailLaporan(uuid: uuid, orgId: idOrganization);
-    });
+    if (extraDetail == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.loadDetailLaporan(uuid: uuid, orgId: idOrganization);
+      });
+    }
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -54,62 +58,74 @@ class DetailLaporanScreen extends StatelessWidget {
         ),
 
         actions: [
-          // Tombol aksi mengikuti hak akses dari server (bisa_diedit,
-          // bisa_dibatalkan). Status 'Menunggu' di server tampil sebagai
-          // 'Proses' di mobile, jadi tombol tidak boleh hanya melihat status.
-          Obx(() {
-            final data = controller.laporanDetail;
-            final sudahMuat = data.isNotEmpty;
-            final bisaDiedit = sudahMuat
-                ? data['bisa_diedit'] == true
-                : (status == 'Proses' || status == 'Revisi');
-            final bisaDibatalkan = sudahMuat
-                ? data['bisa_dibatalkan'] == true
-                : status == 'Proses';
+          if (extraDetail == null)
+            // Tombol aksi mengikuti hak akses dari server (bisa_diedit,
+            // bisa_dibatalkan). Status 'Menunggu' di server tampil sebagai
+            // 'Proses' di mobile, jadi tombol tidak boleh hanya melihat status.
+            Obx(() {
+              final data = controller.laporanDetail;
+              final sudahMuat = data.isNotEmpty;
+              final bisaDiedit = sudahMuat
+                  ? data['bisa_diedit'] == true
+                  : (status == 'Proses' || status == 'Revisi');
+              final bisaDibatalkan = sudahMuat
+                  ? data['bisa_dibatalkan'] == true
+                  : status == 'Proses';
 
-            return Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (bisaDiedit)
-                  IconButton(
-                    tooltip: 'Edit laporan',
-
-                    icon: Icon(Icons.edit_rounded, size: 22.sp),
-
-                    onPressed: () => _navigateToEditScreen(context),
-                  ),
-
-                if (bisaDibatalkan)
-                  IconButton(
-                    icon: Icon(
-                      Icons.delete_outline_rounded,
-                      size: 22.sp,
-                      color: Colors.red.shade400,
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (bisaDiedit)
+                    IconButton(
+                      tooltip: 'Edit laporan',
+                      icon: Icon(Icons.edit_rounded, size: 22.sp),
+                      onPressed: () => _navigateToEditScreen(context),
                     ),
-
-                    onPressed: () => _showCancelDialog(context),
-                  ),
-              ],
-            );
-          }),
+                  if (bisaDibatalkan)
+                    IconButton(
+                      icon: Icon(
+                        Icons.delete_outline_rounded,
+                        size: 22.sp,
+                        color: Colors.red.shade400,
+                      ),
+                      onPressed: () => _showCancelDialog(context),
+                    ),
+                ],
+              );
+            }),
         ],
       ),
 
       // Laporan yang boleh dikirim ulang (Revisi/Ditolak) di server:
       // tombol Kirim Ulang di bagian bawah
-      bottomNavigationBar: Obx(() {
-        final data = controller.laporanDetail;
-        final sudahMuat = data.isNotEmpty;
-        final bisaKirimUlang = sudahMuat
-            ? data['bisa_dikirim_ulang'] == true
-            : status == 'Revisi';
+      bottomNavigationBar: extraDetail != null
+          ? null
+          : Obx(() {
+              final data = controller.laporanDetail;
+              final sudahMuat = data.isNotEmpty;
+              final bisaKirimUlang = sudahMuat
+                  ? data['bisa_dikirim_ulang'] == true
+                  : status == 'Revisi';
 
-        return bisaKirimUlang
-            ? _buildKirimUlangBar(context, controller)
-            : const SizedBox.shrink();
-      }),
+              return bisaKirimUlang
+                  ? _buildKirimUlangBar(context, controller)
+                  : const SizedBox.shrink();
+            }),
 
-      body: Obx(() {
+      body: extraDetail != null
+          ? SingleChildScrollView(
+              padding: EdgeInsets.all(16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildInfoCard(context),
+                  SizedBox(height: 20.h),
+                  _buildCatatanAdminCard(extraDetail!),
+                  _buildExtraItemsDetail(extraDetail!),
+                ],
+              ),
+            )
+          : Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -872,6 +888,86 @@ class DetailLaporanScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildExtraItemsDetail(Map<String, dynamic> detail) {
+    final items = (detail['items'] as List<dynamic>? ?? [])
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
+
+    if (items.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 16.h),
+        child: Text(
+          'Tidak ada item tercatat.',
+          style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade600),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: List.generate(items.length, (index) {
+        final item = items[index];
+        final metricLabel = item.containsKey('volume') ? 'Volume' : 'Jumlah';
+        final metricValue =
+            item['volume']?.toString() ?? item['jumlah']?.toString() ?? '-';
+        return Container(
+          width: double.infinity,
+          margin: EdgeInsets.only(bottom: 12.h),
+          padding: EdgeInsets.all(14.w),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(color: const Color(0xFFE7EDF3)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Item #${index + 1}',
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: BrandColors.brandPrimary500,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              _buildExtraRow('Kategori', item['kategori']?.toString() ?? '-'),
+              SizedBox(height: 4.h),
+              _buildExtraRow('Komoditi', item['komoditi']?.toString() ?? '-'),
+              SizedBox(height: 4.h),
+              _buildExtraRow(metricLabel, metricValue),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _buildExtraRow(String label, String value) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 90.w,
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 12.sp, color: Colors.grey.shade600),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.black87,
+            ),
+          ),
+        ),
+      ],
     );
   }
 

@@ -18,7 +18,7 @@ class DropdownComponent extends StatelessWidget {
   final double? maxHeight;
 
   DropdownComponent({
-    Key? key,
+    super.key,
     this.suffixIcon,
     required this.randomlabel,
     required this.errorKosong,
@@ -29,7 +29,7 @@ class DropdownComponent extends StatelessWidget {
     required this.onChanged,
     this.selectedValue,
     this.maxHeight,
-  }) : super(key: key);
+  });
 
   final TextEditingController dropdownSearch = TextEditingController();
 

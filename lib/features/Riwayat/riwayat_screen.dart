@@ -115,14 +115,17 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
                 itemCount: filteredList.length,
                 itemBuilder: (context, index) {
                   final riwayat = filteredList[index];
+                  final cardTitle = riwayat.customTitle ?? riwayat.uuid;
+                  final cardSubtitle =
+                      riwayat.customSubtitle ?? getSubtitleFromUUID(riwayat.uuid);
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16.0,
                       vertical: 8.0,
                     ),
                     child: CardLaporan(
-                      title: riwayat.uuid,
-                      subtitle: getSubtitleFromUUID(riwayat.uuid),
+                      title: cardTitle,
+                      subtitle: cardSubtitle,
                       status: _getStatusLabel(riwayat.status),
                       catatan: riwayat.catatan,
                       dateText: DateFormat(
@@ -134,11 +137,12 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
                           MaterialPageRoute(
                             builder: (context) => DetailLaporanScreen(
                               uuid: riwayat.uuid,
-                              title: riwayat.uuid,
-                              subtitle: getSubtitleFromUUID(riwayat.uuid),
+                              title: cardTitle,
+                              subtitle: cardSubtitle,
                               status: riwayat.status,
                               createdAt: riwayat.createdAt,
                               idOrganization: riwayat.idOrganization,
+                              extraDetail: riwayat.extraDetail,
                             ),
                           ),
                         );

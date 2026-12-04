@@ -1,6 +1,7 @@
 /// =======================================================
 /// FILE : app_routes.dart
 /// =======================================================
+library;
 
 import 'package:epkk_nganjuk/features/draft/draft_list_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/inovasi/inovasi_screen.dart';
@@ -72,6 +73,10 @@ import 'package:epkk_nganjuk/features/pages/pokja3/pangan/pangan2_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja3/pangan/pangan3_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja3/sandang/sandang_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja3/perumahan/perumahan_screen.dart';
+import 'package:epkk_nganjuk/features/pages/pokja3/industri_rt/industri_rt_screen.dart';
+import 'package:epkk_nganjuk/features/pages/pokja3/industri_rt/industri_rt_riwayat_screen.dart';
+import 'package:epkk_nganjuk/features/pages/pokja3/tanah_pekarangan/tanah_pekarangan_screen.dart';
+import 'package:epkk_nganjuk/features/pages/pokja3/tanah_pekarangan/tanah_pekarangan_riwayat_screen.dart';
 
 // ===== POKJA 4 =====
 import 'package:epkk_nganjuk/features/pages/pokja4/kader_pokja4/kader_pokja4_screen.dart';
@@ -141,6 +146,10 @@ class Routes {
   static const PANGAN3 = '/pangan3';
   static const SANDANG = '/sandang';
   static const PERUMAHAN = '/perumahan';
+  static const INDUSTRI_RT = '/industri_rt';
+  static const INDUSTRI_RT_RIWAYAT = '/industri_rt_riwayat';
+  static const TANAH_PEKARANGAN = '/tanah_pekarangan';
+  static const TANAH_PEKARANGAN_RIWAYAT = '/tanah_pekarangan_riwayat';
 
   // ===== POKJA 4 =====
   static const KADER_POKJA4 = '/kader_pokja4';
@@ -269,6 +278,16 @@ class AppPages {
     GetPage(name: Routes.PANGAN3, page: () => Pangan3Screen()),
     GetPage(name: Routes.SANDANG, page: () => SandangScreen()),
     GetPage(name: Routes.PERUMAHAN, page: () => PerumahanScreen()),
+    GetPage(name: Routes.INDUSTRI_RT, page: () => IndustriRtScreen()),
+    GetPage(
+      name: Routes.INDUSTRI_RT_RIWAYAT,
+      page: () => IndustriRtRiwayatScreen(),
+    ),
+    GetPage(name: Routes.TANAH_PEKARANGAN, page: () => TanahPekaranganScreen()),
+    GetPage(
+      name: Routes.TANAH_PEKARANGAN_RIWAYAT,
+      page: () => TanahPekaranganRiwayatScreen(),
+    ),
 
     // ===== POKJA 4 =====
     GetPage(name: Routes.KADER_POKJA4, page: () => KaderPokja4Screen()),

@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class WidgetCarouselBanner extends StatefulWidget {
-  WidgetCarouselBanner({super.key});
+  const WidgetCarouselBanner({super.key});
 
   @override
   State<WidgetCarouselBanner> createState() => _WidgetCarouselBannerState();

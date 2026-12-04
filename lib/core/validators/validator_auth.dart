@@ -11,7 +11,7 @@ class ValidatorAuth {
   static String? validateName(String? value) {
     if (value == null || value.isEmpty) {
       return 'Nama tidak boleh kosong';
-    } else if (value.length < 1) {
+    } else if (value.isEmpty) {
       return 'Minimal 3 karakter';
     }
     return null;

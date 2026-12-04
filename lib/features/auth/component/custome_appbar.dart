@@ -15,7 +15,7 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
 
   const CustomeAppBar({
-    Key? key,
+    super.key,
     required this.title,
     this.onBack,
     this.onTab2,
@@ -25,7 +25,7 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = true,
     this.currentStep,
     this.totalSteps,
-  }) : super(key: key);
+  });
 
   @override
   Size get preferredSize {
@@ -131,44 +131,30 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class AppBarPrimary extends CustomeAppBar {
-  AppBarPrimary({
-    required String title,
-    VoidCallback? onBack,
+  const AppBarPrimary({super.key, 
+    required super.title,
+    super.onBack,
     VoidCallback? onTab2,
-    Color? backgroundColor,
-    double? elevation,
-    int? currentStep,
-    int? totalSteps,
+    super.backgroundColor = null,
+    super.elevation,
+    super.currentStep,
+    super.totalSteps,
   }) : super(
-         title: title,
-         onBack: onBack,
-         backgroundColor: backgroundColor,
-         elevation: elevation,
-         currentStep: currentStep,
-         totalSteps: totalSteps,
          showBottomBorder: false,
        );
 }
 
 class AppBarSecondary extends CustomeAppBar {
-  AppBarSecondary({
-    required String title,
-    VoidCallback? onBack,
-    VoidCallback? onTab2,
-    Color? backgroundColor,
-    double? elevation,
-    int? currentStep,
-    int? totalSteps,
-    bool centerTitle = true, //  TAMBAHAN
+  const AppBarSecondary({super.key, 
+    required super.title,
+    super.onBack,
+    super.onTab2,
+    super.backgroundColor = null,
+    super.elevation,
+    super.currentStep,
+    super.totalSteps,
+    super.centerTitle, //  TAMBAHAN
   }) : super(
-         title: title,
-         centerTitle: centerTitle,
-         onBack: onBack,
-         onTab2: onTab2,
-         backgroundColor: backgroundColor,
-         elevation: elevation,
-         currentStep: currentStep,
-         totalSteps: totalSteps,
          showBottomBorder: true,
        );
 }

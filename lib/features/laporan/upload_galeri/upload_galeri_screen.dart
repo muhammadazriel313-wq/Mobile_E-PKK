@@ -30,7 +30,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:zoom_tap_animation/zoom_tap_animation.dart';
 
 class UploadGaleriPage extends StatefulWidget {
-  const UploadGaleriPage({Key? key}) : super(key: key);
+  const UploadGaleriPage({super.key});
 
   @override
   State<UploadGaleriPage> createState() => _UploadGaleriPageState();

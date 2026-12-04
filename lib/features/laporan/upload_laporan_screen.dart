@@ -214,6 +214,43 @@ class UploadLaporanScreen extends StatelessWidget {
                             'Kader Pokja III',
                           ),
                         ),
+
+                        _space(),
+
+                        _buildMenu(
+                          title: 'Kategori Industri Rumah Tangga',
+                          route: Routes.INDUSTRI_RT,
+                          color1: const Color(0xFFE3F2FD),
+                          color2: const Color(0xFFBBDEFB),
+                          image: 'assets/images/ic_industri.png',
+                          args: _args(
+                            idUser,
+                            fullName,
+                            idRole,
+                            role,
+                            idOrganization,
+                            'Kader Pokja III',
+                          ),
+                        ),
+
+                        _space(),
+
+                        _buildMenu(
+                          title:
+                              'Pemanfaatan Tanah Pekarangan / AKU HATINYA PKK',
+                          route: Routes.TANAH_PEKARANGAN,
+                          color1: const Color(0xFFE8F5E9),
+                          color2: const Color(0xFFC8E6C9),
+                          image: 'assets/images/ic_pangan.png',
+                          args: _args(
+                            idUser,
+                            fullName,
+                            idRole,
+                            role,
+                            idOrganization,
+                            'Kader Pokja III',
+                          ),
+                        ),
                       ]
                       /// ================= POKJA IV =================
                       else if (roleBidang == 'kader pokja iv') ...[

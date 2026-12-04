@@ -1,6 +1,7 @@
 /// =======================================================
 /// FILE : report_kegiatan_pokja4_model.dart
 /// =======================================================
+library;
 
 class ReportKegiatanPokja4Model {
   final int statusCode;

@@ -1,6 +1,7 @@
 /// =======================================================
 /// FILE : report_posyandu_model.dart
 /// =======================================================
+library;
 
 class ReportPosyanduModel {
   final int statusCode;

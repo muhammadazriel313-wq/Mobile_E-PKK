@@ -140,8 +140,9 @@ class _PenghayatanPengamalanScreenState
     pkbnSasaranController.text = data['pkbn_sasaran']?.toString() ?? '';
 
     if (id_role.isEmpty) id_role = data['id_role']?.toString() ?? '';
-    if (id_organization.isEmpty)
+    if (id_organization.isEmpty) {
       id_organization = data['id_organization']?.toString() ?? '';
+    }
   }
 
   void clearForm() {

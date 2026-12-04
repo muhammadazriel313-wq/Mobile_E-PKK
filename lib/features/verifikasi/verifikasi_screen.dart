@@ -27,21 +27,21 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final role_id = Get.arguments['role_id'] ?? '';
+    final roleId = Get.arguments['role_id'] ?? '';
 
-    final full_name = Get.arguments['full_name'] ?? '';
+    final fullName = Get.arguments['full_name'] ?? '';
 
-    final phone_number = Get.arguments['phone_number'] ?? '';
+    final phoneNumber = Get.arguments['phone_number'] ?? '';
 
     final password = Get.arguments['password'] ?? '';
 
-    final id_subdistrict = Get.arguments['id_subdistrict'] ?? '';
+    final idSubdistrict = Get.arguments['id_subdistrict'] ?? '';
 
-    final id_village = Get.arguments['id_village'] ?? '';
+    final idVillage = Get.arguments['id_village'] ?? '';
 
-    final id_organization = Get.arguments['id_organization']?.toString() ?? '';
+    final idOrganization = Get.arguments['id_organization']?.toString() ?? '';
 
-    final foto_file = Get.arguments['foto_file'];
+    final fotoFile = Get.arguments['foto_file'];
 
     final screenHeight = MediaQuery.of(context).size.height;
 
@@ -111,7 +111,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
                     onTab: () {
                       authController.resendOtpForRegister(
-                        phoneNumber: phone_number,
+                        phoneNumber: phoneNumber,
                       );
                     },
                   ),
@@ -164,23 +164,23 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
                             /// REGISTER
                             await authController.authRegisterController(
-                              full_name: full_name,
+                              full_name: fullName,
 
-                              phone_number: phone_number,
+                              phone_number: phoneNumber,
 
-                              id_subdistrict: id_subdistrict,
+                              id_subdistrict: idSubdistrict,
 
-                              id_village: id_village,
+                              id_village: idVillage,
 
-                              role_id: role_id,
+                              role_id: roleId,
 
-                              id_organization: id_organization,
+                              id_organization: idOrganization,
 
                               password: password,
 
                               kode_otp: authController.generatedOtp,
 
-                              foto: foto_file is XFile ? foto_file : null,
+                              foto: fotoFile is XFile ? fotoFile : null,
                             );
                           },
                   ),

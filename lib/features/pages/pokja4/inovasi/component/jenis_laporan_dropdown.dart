@@ -1,6 +1,7 @@
 /// =======================================================
 /// FILE : components/jenis_laporan_dropdown.dart
 /// =======================================================
+library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,7 +32,7 @@ class JenisLaporanDropdown extends StatelessWidget {
     ];
 
     return DropdownButtonFormField<String>(
-      value: value,
+      initialValue: value,
 
       isExpanded: true,
 

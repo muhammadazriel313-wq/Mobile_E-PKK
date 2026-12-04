@@ -39,7 +39,7 @@ class SandangController extends GetxController {
           'jasa': jasa,
           'id_role': idRole,
           'id_organization': idOrganization,
-          if (catatan != null) 'catatan': catatan,
+          'catatan': ?catatan,
         },
       );
 

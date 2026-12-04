@@ -105,7 +105,7 @@ class PenghayatanPengamalanController extends GetxController {
           'pkbn_sasaran': pkbnSasaran,
           'id_role': idRole,
           'id_organization': idOrganization,
-          if (catatan != null) 'catatan': catatan,
+          'catatan': ?catatan,
         },
       );
 

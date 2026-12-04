@@ -42,6 +42,9 @@ class Laporan {
   final int idRole;
   final int idOrganization;
   final String? catatan;
+  final String? customTitle;
+  final String? customSubtitle;
+  final Map<String, dynamic>? extraDetail;
 
   Laporan({
     required this.uuid,
@@ -51,6 +54,9 @@ class Laporan {
     required this.idRole,
     required this.idOrganization,
     this.catatan,
+    this.customTitle,
+    this.customSubtitle,
+    this.extraDetail,
   });
 
   factory Laporan.fromJson(Map<String, dynamic> json) {

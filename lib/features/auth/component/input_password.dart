@@ -11,13 +11,13 @@ class InputPassword extends StatefulWidget {
   final bool obscureText;
 
   const InputPassword({
-    Key? key,
+    super.key,
     required this.hintText,
     required this.svgIconPath,
     this.controller,
     this.validator,
     this.obscureText = true,
-  }) : super(key: key);
+  });
 
   @override
   State<InputPassword> createState() => _InputPasswordState();

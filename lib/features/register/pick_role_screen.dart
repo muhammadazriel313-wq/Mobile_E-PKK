@@ -26,12 +26,12 @@ class PickRoleScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = Get.arguments ?? {};
 
-    final role_id = args['role_id'] ?? '';
-    final role_name = args['role_name'] ?? '';
-    final full_name = args['full_name'] ?? '';
-    final phone_number = args['phone_number'] ?? '';
+    final roleId = args['role_id'] ?? '';
+    final roleName = args['role_name'] ?? '';
+    final fullName = args['full_name'] ?? '';
+    final phoneNumber = args['phone_number'] ?? '';
     final password = args['password'] ?? '';
-    final foto_file = args['foto_file'];
+    final fotoFile = args['foto_file'];
 
     final screenHeight = MediaQuery.of(context).size.height;
 
@@ -57,9 +57,9 @@ class PickRoleScreen extends StatelessWidget {
                       Routes.REGISTER,
 
                       arguments: {
-                        'roleID': role_id,
-                        'roleName': role_name,
-                        'foto_file': foto_file,
+                        'roleID': roleId,
+                        'roleName': roleName,
+                        'foto_file': fotoFile,
                       },
                     );
                   },
@@ -188,10 +188,10 @@ class PickRoleScreen extends StatelessWidget {
                                 // Cek batasan 1 akun per wilayah sebelum lanjut ke OTP
                                 final regionError = await authController
                                     .checkRegionAvailability(
-                                      roleId: role_id,
+                                      roleId: roleId,
                                       subdistrict: subdistrict,
                                       village: village,
-                                      phoneNumber: phone_number,
+                                      phoneNumber: phoneNumber,
                                     );
 
                                 if (regionError != null) {
@@ -252,7 +252,7 @@ class PickRoleScreen extends StatelessWidget {
                                   // Coba kirim OTP, tapi tidak blokir flow jika gagal (mode bypass)
                                   try {
                                     await authController.sendOtpViaWhatsApp(
-                                      phone_number,
+                                      phoneNumber,
                                       authController.generatedOtp,
                                     );
                                   } catch (_) {
@@ -264,13 +264,13 @@ class PickRoleScreen extends StatelessWidget {
                                     Routes.VERIFICATION,
 
                                     arguments: {
-                                      'role_id': role_id,
+                                      'role_id': roleId,
 
-                                      'role_name': role_name,
+                                      'role_name': roleName,
 
-                                      'full_name': full_name,
+                                      'full_name': fullName,
 
-                                      'phone_number': phone_number,
+                                      'phone_number': phoneNumber,
 
                                       'password': password,
 
@@ -287,7 +287,7 @@ class PickRoleScreen extends StatelessWidget {
                                           .value,
 
                                       'kode_otp': authController.generatedOtp,
-                                      'foto_file': foto_file,
+                                      'foto_file': fotoFile,
                                     },
                                   );
                                 } catch (e) {

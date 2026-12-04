@@ -21,7 +21,7 @@ class InputFormField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
 
   const InputFormField({
-    Key? key,
+    super.key,
     required this.hintText,
     required this.label,
     this.suffixIcon,
@@ -37,7 +37,7 @@ class InputFormField extends StatelessWidget {
     // TAMBAHAN
     this.keyboardType,
     this.inputFormatters,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

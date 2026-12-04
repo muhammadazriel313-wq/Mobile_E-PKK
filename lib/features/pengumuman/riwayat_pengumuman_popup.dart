@@ -629,8 +629,7 @@ class _RiwayatPengumumanPopupState extends State<RiwayatPengumumanPopup> {
             SizedBox(width: 6.w),
             Expanded(
               child: Text(
-                'Pengumuman Tanggal $dateText' +
-                    (items.length > 1 ? ' (${items.length})' : ''),
+                'Pengumuman Tanggal $dateText${items.length > 1 ? ' (${items.length})' : ''}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

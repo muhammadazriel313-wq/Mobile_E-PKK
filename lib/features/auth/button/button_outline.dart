@@ -8,11 +8,11 @@ class ButtonOutline extends StatefulWidget {
   final VoidCallback onPressed;
 
   const ButtonOutline({
-    Key? key,
+    super.key,
     required this.text,
     required this.textColor,
     required this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   State<ButtonOutline> createState() => _ButtonOutlineState();

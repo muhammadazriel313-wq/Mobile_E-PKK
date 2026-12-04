@@ -82,7 +82,7 @@ class PanganController extends GetxController {
           'tanaman_lainnya': tanamanLainnya,
           'id_role': idRole,
           'id_organization': idOrganization,
-          if (catatan != null) 'catatan': catatan,
+          'catatan': ?catatan,
         },
       );
 

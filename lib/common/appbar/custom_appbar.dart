@@ -18,7 +18,7 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
 
   const CustomeAppBar({
-    Key? key,
+    super.key,
     required this.title,
     this.onBack,
     this.onTab2,
@@ -30,7 +30,7 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = true,
     this.currentStep,
     this.totalSteps,
-  }) : super(key: key);
+  });
 
   @override
   Size get preferredSize {
@@ -137,48 +137,33 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class AppBarPrimary extends CustomeAppBar {
-  AppBarPrimary({
-    required String title,
-    VoidCallback? onBack,
-    VoidCallback? onTab2,
-    IconData? actionIcon,
-    Widget? actionWidget,
-    Color? backgroundColor,
-    double? elevation,
-    int? currentStep,
-    int? totalSteps,
+  const AppBarPrimary({super.key, 
+    required super.title,
+    super.onBack,
+    super.onTab2,
+    super.actionIcon,
+    super.actionWidget,
+    super.backgroundColor = null,
+    super.elevation,
+    super.currentStep,
+    super.totalSteps,
   }) : super(
-         title: title,
-         onBack: onBack,
-         onTab2: onTab2,
-         actionIcon: actionIcon,
-         actionWidget: actionWidget,
-         backgroundColor: backgroundColor,
-         elevation: elevation,
-         currentStep: currentStep,
-         totalSteps: totalSteps,
          showBottomBorder: false,
          centerTitle: true,
        );
 }
 
 class AppBarSecondary extends CustomeAppBar {
-  AppBarSecondary({
-    required String title,
-    VoidCallback? onBack,
-    VoidCallback? onTab2,
-    Color? backgroundColor,
+  const AppBarSecondary({super.key, 
+    required super.title,
+    super.onBack,
+    super.onTab2,
+    super.backgroundColor = null,
     double? elevation,
-    int? currentStep,
-    int? totalSteps,
+    super.currentStep,
+    super.totalSteps,
   }) : super(
-         title: title,
-         onBack: onBack,
-         onTab2: onTab2,
-         backgroundColor: backgroundColor,
          elevation: 0,
-         currentStep: currentStep,
-         totalSteps: totalSteps,
          showBottomBorder: true,
          centerTitle: true,
        );

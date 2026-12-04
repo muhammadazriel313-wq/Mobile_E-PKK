@@ -13,14 +13,14 @@ class InputForm extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
 
   const InputForm({
-    Key? key,
+    super.key,
     required this.hintText,
     required this.svgIconPath,
     this.controller,
     this.validator,
     this.keyboardType = TextInputType.text,
     this.inputFormatters,
-  }) : super(key: key);
+  });
 
   @override
   State<InputForm> createState() => _InputFormState();

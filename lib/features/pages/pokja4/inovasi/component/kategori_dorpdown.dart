@@ -1,6 +1,7 @@
 /// =======================================================
 /// FILE : components/kategori_dropdown.dart
 /// =======================================================
+library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,7 +27,7 @@ class KategoriDropdown extends StatelessWidget {
       width: 140.w,
 
       child: DropdownButtonFormField<String>(
-        value: value,
+        initialValue: value,
 
         isExpanded: true,
 

@@ -363,8 +363,9 @@ class _InfoAkunScreenState extends State<InfoAkunScreen> {
                                           height: 76.r,
                                           loadingBuilder:
                                               (context, child, progress) {
-                                                if (progress == null)
+                                                if (progress == null) {
                                                   return child;
+                                                }
                                                 return Center(
                                                   child: SizedBox(
                                                     width: 22.w,
