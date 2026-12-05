@@ -158,6 +158,13 @@ class _LaporanUmum4ScreenState extends State<LaporanUmum4Screen> {
     data = Map<String, dynamic>.from(args);
     if (args['draft'] is DraftModel) {
       _editingDraft = args['draft'] as DraftModel;
+      // [PERBAIKAN] Saat dibuka dari draf, isi formulir ada di dataForm,
+      // bukan di arguments. Gabungkan supaya angka & keterangan tampil.
+      final dariDraf = Map<String, dynamic>.from(_editingDraft!.dataForm);
+      dariDraf.forEach((key, value) {
+        final kosong = data[key] == null || data[key].toString().isEmpty;
+        if (kosong) data[key] = value;
+      });
     }
   }
 

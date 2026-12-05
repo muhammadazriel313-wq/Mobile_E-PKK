@@ -38,6 +38,7 @@ class KaderPokja1Entry {
   final String idKaderPokja1;
   final String uuid;
   final String idUser;
+  final String jumlahKader;
   final String pkbn;
   final String pkdrt;
   final String polaAsuh;
@@ -52,6 +53,7 @@ class KaderPokja1Entry {
     required this.idKaderPokja1,
     required this.uuid,
     required this.idUser,
+    required this.jumlahKader,
     required this.pkbn,
     required this.pkdrt,
     required this.polaAsuh,
@@ -68,6 +70,7 @@ class KaderPokja1Entry {
       idKaderPokja1: json['id_kader_pokja1']?.toString() ?? '',
       uuid: json['uuid'] ?? '',
       idUser: json['id_user']?.toString() ?? '',
+      jumlahKader: json['jumlah_kader']?.toString() ?? '',
       pkbn: json['PKBN']?.toString() ?? '',
       pkdrt: json['PKDRT']?.toString() ?? '',
       polaAsuh: json['pola_asuh']?.toString() ?? '',
@@ -87,6 +90,7 @@ class KaderPokja1Entry {
       'id_kader_pokja1': idKaderPokja1,
       'uuid': uuid,
       'id_user': idUser,
+      'jumlah_kader': jumlahKader,
       'PKBN': pkbn,
       'PKDRT': pkdrt,
       'pola_asuh': polaAsuh,

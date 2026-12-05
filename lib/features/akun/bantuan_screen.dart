@@ -21,9 +21,7 @@ class BantuanScreen extends StatefulWidget {
   /// ================= KONSTANTA DATA =================
   /// Catatan: Bila data asli telah tersedia, ganti nilai konstanta di bawah ini.
   /// Format nomor WhatsApp: 62812xxxx (tanpa tanda + dan tanpa angka 0 di depan).
-  static const String adminWhatsAppNumber = '[belum diisi]';
-  static const String serviceHours = '[belum diisi]';
-  static const String developerName = '[belum diisi]';
+  static const String adminWhatsAppNumber = '6285732425272';
 
   /// Catatan: Versi diselaraskan dengan field 'version' pada pubspec.yaml.
   /// Harap diperbarui bersamaan jika versi di pubspec.yaml berubah.
@@ -394,7 +392,7 @@ class _BantuanScreenState extends State<BantuanScreen> {
             nomor: '1',
             judul: 'Masuk ke akun',
             uraian:
-                'Buka aplikasi lalu masukkan nomor telepon dan kata sandi yang telah terdaftar.',
+                'Buka aplikasi lalu masukkan nomor WhatsApp dan kata sandi akun yang telah terdaftar.',
           ),
           _buildItemPanduan(
             nomor: '2',
@@ -412,19 +410,19 @@ class _BantuanScreenState extends State<BantuanScreen> {
             nomor: '4',
             judul: 'Menambah foto kegiatan',
             uraian:
-                'Tekan tombol Tambah Foto kegiatan pada beranda, pilih foto dokumentasi dari perangkat, isi keterangan kegiatan, lalu kirim.',
+                'Tekan tombol Upload Foto Kegiatan pada beranda, pilih sumber foto Kamera atau Galeri, isi keterangan kegiatan, lalu kirim.',
           ),
           _buildItemPanduan(
             nomor: '5',
             judul: 'Melihat riwayat',
             uraian:
-                'Pilih menu Riwayat di navigasi bawah untuk memeriksa laporan yang sedang berjalan maupun yang telah selesai.',
+                'Pilih tab Riwayat di navigasi bawah untuk memeriksa laporan yang sedang berjalan maupun yang telah selesai.',
           ),
           _buildItemPanduan(
             nomor: '6',
             judul: 'Mengubah kata sandi',
             uraian:
-                'Buka menu Profil, pilih Ubah Kata Sandi, masukkan kata sandi saat ini, lalu simpan kata sandi baru.',
+                'Buka tab Akun, pilih Ubah Kata Sandi, masukkan kata sandi saat ini, lalu simpan kata sandi baru.',
           ),
           SizedBox(height: 6.h),
           Container(
@@ -612,32 +610,32 @@ class _BantuanScreenState extends State<BantuanScreen> {
           _buildExpansionFaq(
             pertanyaan: 'Laporan saya tidak muncul di Riwayat',
             jawaban:
-                'Pastikan pilihan tab filter di bagian atas halaman Riwayat sudah sesuai dengan status laporan Anda, yaitu tab Proses, Revisi, atau Selesai.',
+                'Pastikan tab filter di atas daftar Riwayat sudah sesuai status laporan Anda, yaitu Proses, Revisi, atau Selesai. Tab Selesai memuat laporan yang telah disetujui Kecamatan/Kabupaten maupun yang Dibatalkan.',
           ),
           _buildExpansionFaq(
             pertanyaan: 'Cara mengedit atau membatalkan laporan',
             jawaban:
-                'Pengeditan dan pembatalan hanya dapat dilakukan jika laporan masih berstatus Sedang Diproses melalui ikon di pojok kanan atas halaman rincian laporan.',
+                'Ikon edit dan hapus berada di pojok kanan atas halaman rincian laporan. Edit dapat dilakukan saat laporan berstatus Sedang Diproses atau Revisi, sedangkan pembatalan hanya saat laporan masih Sedang Diproses.',
           ),
           _buildExpansionFaq(
             pertanyaan: 'Saya lupa kata sandi',
             jawaban:
-                'Tekan tombol Lupa Kata Sandi pada halaman masuk, masukkan nomor telepon yang terdaftar, lalu ikuti petunjuk verifikasi kode untuk membuat kata sandi baru.',
+                'Tekan tombol Lupa Kata Sandi pada halaman masuk, isi nomor WhatsApp bila diperlukan, lalu tekan Hubungi Admin via WhatsApp. Admin akan membantu mengatur ulang kata sandi akun Anda.',
           ),
           _buildExpansionFaq(
             pertanyaan: 'Foto kegiatan gagal diunggah',
             jawaban:
-                'Pastikan koneksi internet stabil, izin akses galeri aktif pada pengaturan perangkat, dan ukuran foto tidak melebihi batas yang ditentukan sistem.',
+                'Pastikan koneksi internet stabil, izin akses kamera atau galeri aktif pada pengaturan perangkat, dan ukuran foto tidak terlalu besar.',
           ),
           _buildExpansionFaq(
             pertanyaan: 'Nomor WhatsApp saya salah atau berganti',
             jawaban:
-                'Buka menu Profil, tekan Informasi Akun, ubah isian Nomor HP dengan nomor baru yang aktif, lalu tekan tombol Simpan Perubahan.',
+                'Buka tab Akun, tekan Informasi Akun, ubah isian Nomor HP dengan nomor baru yang aktif, lalu tekan tombol Simpan Perubahan.',
           ),
           _buildExpansionFaq(
             pertanyaan: 'Laporan saya mendapat catatan revisi, apa langkahnya',
             jawaban:
-                'Laporan dengan catatan revisi tidak dapat diedit atau dikirim ulang secara langsung pada formulir lama. Buka rincian laporan di menu Riwayat untuk membaca catatan evaluasi pemeriksa, lalu buat dan kirim laporan baru dengan isian yang sudah diperbaiki.',
+                'Buka tab Riwayat, pilih filter Revisi, lalu buka laporan yang dikembalikan. Baca catatan pemeriksa, tekan ikon pensil di pojok kanan atas untuk memperbaiki isian lalu simpan, kemudian tekan tombol Kirim Ulang di bagian bawah untuk mengirimkannya kembali.',
           ),
         ],
       ),
@@ -716,26 +714,6 @@ class _BantuanScreenState extends State<BantuanScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.schedule_rounded,
-                size: 16.sp,
-                color: Colors.grey.shade600,
-              ),
-              SizedBox(width: 6.w),
-              Expanded(
-                child: Text(
-                  'Jam layanan: ${BantuanScreen.serviceHours}',
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    color: Colors.grey.shade700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 14.h),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
@@ -776,11 +754,6 @@ class _BantuanScreenState extends State<BantuanScreen> {
           ),
           SizedBox(height: 8.h),
           _buildBarisInfo(label: 'Versi', nilai: BantuanScreen.appVersion),
-          SizedBox(height: 8.h),
-          _buildBarisInfo(
-            label: 'Pengembang',
-            nilai: BantuanScreen.developerName,
-          ),
         ],
       ),
     );

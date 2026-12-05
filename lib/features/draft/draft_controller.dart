@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 class DraftController extends GetxController {
   final DraftService _draftService = DraftService();
 
-  /// Jumlah draf laporan (pancasila, gotong_royong, kader_pokja1)
+  /// Jumlah draf laporan (pancasila, kader_pokja1)
   var jumlahDraftLaporan = 0.obs;
 
   /// Jumlah draf galeri

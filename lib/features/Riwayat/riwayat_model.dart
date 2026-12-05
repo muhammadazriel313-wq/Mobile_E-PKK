@@ -39,16 +39,20 @@ class Laporan {
   final int idUser;
   final String status;
   final DateTime createdAt;
+  final DateTime? updatedAt;
   final int idRole;
   final int idOrganization;
+  final String? catatan;
 
   Laporan({
     required this.uuid,
     required this.idUser,
     required this.status,
     required this.createdAt,
+    this.updatedAt,
     required this.idRole,
     required this.idOrganization,
+    this.catatan,
   });
 
   factory Laporan.fromJson(Map<String, dynamic> json) {
@@ -59,8 +63,12 @@ class Laporan {
       createdAt: DateTime.parse(
         json['created_at'] ?? DateTime.now().toIso8601String(),
       ),
+      updatedAt: json['updated_at'] != null
+          ? DateTime.tryParse(json['updated_at'].toString())
+          : null,
       idRole: json['id_role'] ?? 0,
       idOrganization: json['id_organization'] ?? 0,
+      catatan: json['catatan']?.toString(),
     );
   }
 
@@ -70,8 +78,10 @@ class Laporan {
       'id_user': idUser,
       'status': status,
       'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
       'id_role': idRole,
       'id_organization': idOrganization,
+      'catatan': catatan,
     };
   }
 }
