@@ -175,10 +175,16 @@ class DraftRegistry {
         : Get.put(UploadReportController());
     controller.reportKaderPokja1Model.value = null;
     final data = draft.dataForm;
+    String jumlahKader = data['jumlah_kader']?.toString().trim() ?? '';
+    if (jumlahKader.isEmpty &&
+        (data['kader_umum'] != null || data['kader_khusus'] != null)) {
+      final umum = int.tryParse(data['kader_umum']?.toString() ?? '') ?? 0;
+      final khusus = int.tryParse(data['kader_khusus']?.toString() ?? '') ?? 0;
+      jumlahKader = (umum + khusus).toString();
+    }
     await controller.createKaderPokja1Controller(
       id_user: draft.idAkun,
-      kader_umum: data['kader_umum']?.toString() ?? '',
-      kader_khusus: data['kader_khusus']?.toString() ?? '',
+      jumlah_kader: jumlahKader,
       id_role: data['id_role']?.toString() ?? '',
       id_organization: data['id_organization']?.toString() ?? '',
     );

@@ -30,8 +30,7 @@ class _KaderPokja1ScreenState extends State<KaderPokja1Screen> {
   String name_role = '';
   String name_organization = '';
 
-  final kaderUmumController = TextEditingController();
-  final kaderKhususController = TextEditingController();
+  final jumlahKaderController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
 
@@ -51,18 +50,19 @@ class _KaderPokja1ScreenState extends State<KaderPokja1Screen> {
       'name_role': name_role,
       'id_organization': id_organization,
       'name_organization': name_organization,
-      'kader_umum': kaderUmumController.text.trim(),
-      'kader_khusus': kaderKhususController.text.trim(),
+      'jumlah_kader': jumlahKaderController.text.trim(),
     };
   }
 
   void _populateFromDraft(DraftModel draft) {
     final data = draft.dataForm;
-    if (data['kader_umum'] != null) {
-      kaderUmumController.text = data['kader_umum'].toString();
-    }
-    if (data['kader_khusus'] != null) {
-      kaderKhususController.text = data['kader_khusus'].toString();
+    if (data['jumlah_kader'] != null &&
+        data['jumlah_kader'].toString().trim().isNotEmpty) {
+      jumlahKaderController.text = data['jumlah_kader'].toString();
+    } else if (data['kader_umum'] != null || data['kader_khusus'] != null) {
+      final umum = int.tryParse(data['kader_umum']?.toString() ?? '') ?? 0;
+      final khusus = int.tryParse(data['kader_khusus']?.toString() ?? '') ?? 0;
+      jumlahKaderController.text = (umum + khusus).toString();
     }
     if (data['id_user'] != null && id_user.isEmpty) {
       id_user = data['id_user'].toString();
@@ -85,8 +85,7 @@ class _KaderPokja1ScreenState extends State<KaderPokja1Screen> {
   }
 
   bool _isFormEmpty() {
-    return kaderUmumController.text.trim().isEmpty &&
-        kaderKhususController.text.trim().isEmpty;
+    return jumlahKaderController.text.trim().isEmpty;
   }
 
   void _showSnackbarDrafDisimpan() {
@@ -230,14 +229,12 @@ class _KaderPokja1ScreenState extends State<KaderPokja1Screen> {
   }
 
   void clearForm() {
-    kaderUmumController.clear();
-    kaderKhususController.clear();
+    jumlahKaderController.clear();
   }
 
   @override
   void dispose() {
-    kaderUmumController.dispose();
-    kaderKhususController.dispose();
+    jumlahKaderController.dispose();
     super.dispose();
   }
 
@@ -286,37 +283,19 @@ class _KaderPokja1ScreenState extends State<KaderPokja1Screen> {
                       children: [
                         SizedBox(height: 12.h),
 
-                        /// PKBN
+                        /// Jumlah Kader
                         InputFormField(
-                          controller: kaderUmumController,
+                          controller: jumlahKaderController,
 
                           keyboardType: TextInputType.number,
 
                           hintText: 'Masukkan jumlah',
 
-                          label: 'Kader Umum',
+                          label: 'Jumlah Kader',
 
                           validator: (value) =>
                               ValidatorForm.validateNumber(value),
                         ),
-
-                        SizedBox(height: 24.h),
-
-                        /// PKDRT
-                        InputFormField(
-                          controller: kaderKhususController,
-
-                          keyboardType: TextInputType.number,
-
-                          hintText: 'Masukkan jumlah',
-
-                          label: 'Kader Khusus',
-
-                          validator: (value) =>
-                              ValidatorForm.validateNumber(value),
-                        ),
-
-                        SizedBox(height: 24.h),
 
                         SizedBox(height: 40.h),
 
@@ -361,10 +340,8 @@ class _KaderPokja1ScreenState extends State<KaderPokja1Screen> {
 
                                             await uploadReportController
                                                 .createKaderPokja1Controller(
-                                                  kader_umum:
-                                                      kaderUmumController.text,
-                                                  kader_khusus:
-                                                      kaderKhususController.text,
+                                                  jumlah_kader:
+                                                      jumlahKaderController.text.trim(),
                                                   id_role: id_role,
                                                   id_organization:
                                                       id_organization,

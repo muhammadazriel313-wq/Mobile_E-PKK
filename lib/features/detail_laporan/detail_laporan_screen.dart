@@ -784,7 +784,7 @@ class DetailLaporanScreen extends StatelessWidget {
     showDialog(
       context: context,
 
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18.r),
         ),
@@ -798,16 +798,16 @@ class DetailLaporanScreen extends StatelessWidget {
 
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
 
             child: const Text('Batal'),
           ),
 
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.pop(dialogContext); // tutup dialog
 
-              _processKirimUlang(context);
+              _processKirimUlang(context); // pakai context halaman
             },
 
             child: const Text('Ya, Kirim'),

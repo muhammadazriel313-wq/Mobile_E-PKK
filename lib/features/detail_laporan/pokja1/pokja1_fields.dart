@@ -33,13 +33,8 @@ class Pokja1Config {
   /// 1. Kader Pokja I (KP1-)
   static const List<Pokja1FieldDefinition> fieldsKaderPokja1 = [
     Pokja1FieldDefinition(
-      key: 'kader_umum',
-      label: 'Kader Umum',
-      type: Pokja1InputType.number,
-    ),
-    Pokja1FieldDefinition(
-      key: 'kader_khusus',
-      label: 'Kader Khusus',
+      key: 'jumlah_kader',
+      label: 'Jumlah Kader',
       type: Pokja1InputType.number,
     ),
   ];
