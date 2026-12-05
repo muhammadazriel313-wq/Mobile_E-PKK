@@ -313,7 +313,10 @@ String getSubtitleFromUUID(String uuid) {
       return 'Kelestarian Lingkungan Hidup';
 
     case 'KP4B3':
-      return 'Jumlah Rumah Yang Memiliki';
+      return 'Perencanaan Sehat';
+
+    case 'KP4B4':
+      return 'Program Unggulan';
 
     case 'UNGGULAN':
       return 'Inovasi Unggulan';

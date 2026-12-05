@@ -14,6 +14,7 @@ import 'package:epkk_nganjuk/features/pages/pokja4/jumlah_rumah/perencanaan_cont
 import 'package:epkk_nganjuk/features/pages/pokja4/kader_pokja4/kader_pokja4_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/kelestarian/kelestarian_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/kesehatan/kesehatan_controller.dart';
+import 'package:epkk_nganjuk/features/pages/pokja4/program_unggulan/program_unggulan_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/inovasi/kegiatanpokja4/kegiatan_pokja4_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/inovasi/posyandu/posyandu_controller.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/inovasi/rekap_bulan/rekap_bulan_controller.dart';
@@ -123,9 +124,15 @@ class DraftRegistry {
       route: Routes.KESEHATAN,
       sender: _sendKesehatan,
     ),
+    'program_unggulan': DraftRegistration(
+      key: 'program_unggulan',
+      title: 'Program Unggulan',
+      route: Routes.PROGRAM_UNGGULAN,
+      sender: _sendProgramUnggulan,
+    ),
     'perencanaan': DraftRegistration(
       key: 'perencanaan',
-      title: 'Jumlah Rumah Yang Memiliki',
+      title: 'Perencanaan Sehat',
       route: Routes.PERENCANAAN,
       sender: _sendPerencanaan,
     ),
@@ -749,6 +756,47 @@ class DraftRegistry {
       imunisasiVaksinasi: data['imunisasi_vaksinasi']?.toString() ?? '',
       pkg: data['pkg']?.toString() ?? '',
       tbc: data['tbc']?.toString() ?? '',
+      idRole: data['id_role']?.toString() ?? '',
+      idOrganization: data['id_organization']?.toString() ?? '',
+      idUser: draft.idAkun,
+      catatan: data['catatan']?.toString(),
+    );
+
+    return DraftSendResult(
+      success: success,
+      message: success ? null : controller.errorMessage.value,
+      networkFailure: controller.lastFailureWasNetwork.value,
+    );
+  }
+
+  static Future<DraftSendResult> _sendProgramUnggulan(
+      DraftModel draft) async {
+    final controller = Get.isRegistered<ProgramUnggulanController>()
+        ? Get.find<ProgramUnggulanController>()
+        : Get.put(ProgramUnggulanController());
+    controller.reportData.value = null;
+    final data = draft.dataForm;
+
+    final requiredKeys = [
+      'kesehatan',
+      'kelestarian_lingkungan_hidup',
+      'perencanaan_sehat',
+    ];
+    final isComplete = requiredKeys
+        .every((k) => (data[k]?.toString().trim() ?? '').isNotEmpty);
+
+    if (!isComplete) {
+      return const DraftSendResult(
+        success: false,
+        message: 'Draf belum lengkap. Buka Edit dan lengkapi isian.',
+      );
+    }
+
+    final success = await controller.submitProgramUnggulanData(
+      kesehatan: data['kesehatan']?.toString() ?? '',
+      kelestarianLingkunganHidup:
+          data['kelestarian_lingkungan_hidup']?.toString() ?? '',
+      perencanaanSehat: data['perencanaan_sehat']?.toString() ?? '',
       idRole: data['id_role']?.toString() ?? '',
       idOrganization: data['id_organization']?.toString() ?? '',
       idUser: draft.idAkun,

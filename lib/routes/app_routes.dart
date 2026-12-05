@@ -76,6 +76,7 @@ import 'package:epkk_nganjuk/features/pages/pokja3/perumahan/perumahan_screen.da
 // ===== POKJA 4 =====
 import 'package:epkk_nganjuk/features/pages/pokja4/kader_pokja4/kader_pokja4_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/kesehatan/kesehatan_screen.dart';
+import 'package:epkk_nganjuk/features/pages/pokja4/program_unggulan/program_unggulan_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/jumlah_rumah/perencanaan_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/kelestarian/kelestarian1_screen.dart';
 import 'package:epkk_nganjuk/features/pages/pokja4/kelestarian/kelestarian2_screen.dart';
@@ -150,6 +151,7 @@ class Routes {
   static const KELESTARIAN2 = '/kelestarian2';
   static const KELESTARIAN3 = '/kelestarian3';
   static const INOVASI = '/inovasi';
+  static const PROGRAM_UNGGULAN = '/program_unggulan';
 
   /// ================= REKAP DESA =================
   static const REKAP_DESA_1 = '/rekap_desa_1';
@@ -284,6 +286,10 @@ class AppPages {
     ),
     GetPage(name: Routes.KELESTARIAN3, page: () => Kelestarian3Screen()),
     GetPage(name: Routes.INOVASI, page: () => InovasiScreen()),
+    GetPage(
+      name: Routes.PROGRAM_UNGGULAN,
+      page: () => ProgramUnggulanScreen(),
+    ),
 
     /// ================= REKAP DESA =================
     GetPage(

@@ -460,6 +460,7 @@ class _UploadGaleriPageState extends State<UploadGaleriPage> {
         'Kesehatan',
         'Kelestarian Lingkungan Hidup',
         'Perencanaan Sehat',
+        'Program Unggulan',
         'Inovasi Prioritas',
         'Inovasi Unggulan',
       ];

@@ -272,11 +272,29 @@ class UploadLaporanScreen extends StatelessWidget {
                         _space(),
 
                         _buildMenu(
-                          title: 'Jumlah Rumah Yang Memiliki',
+                          title: 'Perencanaan Sehat',
                           route: Routes.PERENCANAAN,
                           color1: const Color(0xFFFFEED5),
                           color2: const Color(0xFFFFDAAA),
                           image: 'assets/images/ic_industri.png',
+                          args: _args(
+                            idUser,
+                            fullName,
+                            idRole,
+                            role,
+                            idOrganization,
+                            'Kader Pokja IV',
+                          ),
+                        ),
+
+                        _space(),
+
+                        _buildMenu(
+                          title: 'Program Unggulan',
+                          route: Routes.PROGRAM_UNGGULAN,
+                          color1: const Color(0xFFD9F7EF),
+                          color2: const Color(0xFFB7EEDF),
+                          image: 'assets/images/ic_report.png',
                           args: _args(
                             idUser,
                             fullName,
