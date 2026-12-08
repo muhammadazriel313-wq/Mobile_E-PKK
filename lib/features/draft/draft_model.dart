@@ -113,10 +113,15 @@ class DraftModel {
         }
         return 'Penghayatan dan Pengamalan Pancasila - Gotong Royong';
       case 'kader_pokja1':
+        final jumlah = dataForm['jumlah_kader']?.toString().trim() ?? '';
+        if (jumlah.isNotEmpty) {
+          return 'Jumlah Kader: $jumlah';
+        }
         final umum = dataForm['kader_umum']?.toString().trim() ?? '';
         final khusus = dataForm['kader_khusus']?.toString().trim() ?? '';
         if (umum.isNotEmpty || khusus.isNotEmpty) {
-          return 'Kader Umum: ${umum.isEmpty ? "0" : umum}, Khusus: ${khusus.isEmpty ? "0" : khusus}';
+          final total = (int.tryParse(umum) ?? 0) + (int.tryParse(khusus) ?? 0);
+          return 'Jumlah Kader: $total';
         }
         return 'Kader Pokja 1';
       case 'galeri':
@@ -128,7 +133,8 @@ class DraftModel {
         if (dusun.isNotEmpty) return 'Dusun/Lingkungan: $dusun';
         return 'Laporan Umum';
       case 'pengembangan':
-        final pemula = dataForm['jumlah_kelompok_pemula']?.toString().trim() ?? '';
+        final pemula =
+            dataForm['jumlah_kelompok_pemula']?.toString().trim() ?? '';
         if (pemula.isNotEmpty) return 'Pemula: $pemula';
         return 'Pengembangan Kehidupan Berkoperasi';
       case 'pendidikan':

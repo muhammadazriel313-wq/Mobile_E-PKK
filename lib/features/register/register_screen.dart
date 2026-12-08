@@ -309,6 +309,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     if (value == null || value.isEmpty) {
                       return 'Masukkan password anda';
                     }
+                    if (value.length < 8) {
+                      return 'Password minimal 8 karakter';
+                    }
 
                     return null;
                   },

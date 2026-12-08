@@ -35,7 +35,13 @@ class RiwayatController extends GetxController {
       final result = RiwayatResponse.fromJson(response.data);
 
       if (result.statusCode == 200) {
-        riwayatList.assignAll(result.data);
+        final sorted = List<Laporan>.from(result.data)
+          ..sort((a, b) {
+            final aTime = a.updatedAt ?? a.createdAt;
+            final bTime = b.updatedAt ?? b.createdAt;
+            return bTime.compareTo(aTime);
+          });
+        riwayatList.assignAll(sorted);
       } else {
         errorMessage.value = result.message;
       }
